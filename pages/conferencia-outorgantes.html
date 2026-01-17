@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conferencia e Complementacao do Polo Outorgante | Sistema de Minutas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/components/dynamic-fields.css">
+  <link rel="stylesheet" href="../assets/css/components/toggle.css">
+  <link rel="stylesheet" href="../assets/css/components/tabs-enhanced.css">
+</head>
+<body>
+  <div class="app-with-sidebar">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="../index.html" class="sidebar-logo">
+          <svg class="sidebar-logo-image" width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="8" fill="hsl(221, 83%, 53%)"/>
+            <path d="M8 10h16M8 16h16M8 22h10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="sidebar-logo-text">Minutas<span>Pro</span></span>
+        </a>
+        <button class="sidebar-close" id="sidebarClose">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sidebar-protocol">
+        <span class="sidebar-protocol-label">Protocolo</span>
+        <span class="sidebar-protocol-number">2024.001234</span>
+        <span class="badge badge-warning-soft sidebar-protocol-status">Em andamento</span>
+      </div>
+
+      <div class="sidebar-progress">
+        <div class="sidebar-progress-label">
+          <span>Progresso</span>
+          <span>3 de 7</span>
+        </div>
+        <div class="sidebar-progress-bar">
+          <div class="sidebar-progress-fill" style="width: 42%;"></div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="sidebar-nav-title">Etapas</span>
+        <ul class="sidebar-nav-list">
+          <li>
+            <a href="../index.html" class="sidebar-nav-item is-complete">
+              <span class="sidebar-nav-step">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5"/>
+                </svg>
+              </span>
+              <span class="sidebar-nav-content">
+                <span class="sidebar-nav-label">Ordem de Servico</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="upload-outorgantes.html" class="sidebar-nav-item is-complete">
+              <span class="sidebar-nav-step">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5"/>
+                </svg>
+              </span>
+              <span class="sidebar-nav-content">
+                <span class="sidebar-nav-label">Upload Outorgantes</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="conferencia-outorgantes.html" class="sidebar-nav-item is-active">
+              <span class="sidebar-nav-step">3</span>
+              <span class="sidebar-nav-content">
+                <span class="sidebar-nav-label">Conferencia Outorgantes</span>
+                <span class="sidebar-nav-description">Dados dos vendedores</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="upload-outorgados.html" class="sidebar-nav-item">
+              <span class="sidebar-nav-step">4</span>
+              <span class="sidebar-nav-content">
+                <span class="sidebar-nav-label">Upload Outorgados</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="conferencia-outorgados.html" class="sidebar-nav-item">
+              <span class="sidebar-nav-step">5</span>
+              <span class="sidebar-nav-content">
+                <span class="sidebar-nav-label">Conferencia Outorgados</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="upload-imovel.html" class="sidebar-nav-item">
+              <span class="sidebar-nav-step">6</span>
+              <span class="sidebar-nav-content">
+                <span class="sidebar-nav-label">Upload Imovel</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="conferencia-imovel.html" class="sidebar-nav-item">
+              <span class="sidebar-nav-step">7</span>
+              <span class="sidebar-nav-content">
+                <span class="sidebar-nav-label">Conferencia Imovel</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-user-avatar">UA</div>
+          <div class="sidebar-user-info">
+            <span class="sidebar-user-name">Usuario Admin</span>
+            <span class="sidebar-user-email">usuario@cartorio.com</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="app-main">
+      <header class="header">
+        <div class="header-left">
+          <button class="header-menu-toggle" id="menuToggle">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>
+            </svg>
+          </button>
+          <nav class="header-breadcrumb">
+            <a href="../index.html" class="header-breadcrumb-item">Inicio</a>
+            <span class="header-breadcrumb-separator">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m9 18 6-6-6-6"/>
+              </svg>
+            </span>
+            <span class="header-breadcrumb-item is-active">Conferencia Outorgantes</span>
+          </nav>
+        </div>
+        <div class="header-right">
+          <div class="header-protocol">
+            <span class="header-protocol-label">Protocolo:</span>
+            <span class="header-protocol-number">2024.001234</span>
+          </div>
+          <button class="theme-toggle" id="themeToggle" data-theme-toggle>
+            <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="main">
+        <div class="main-content">
+          <div class="conferencia-page conferencia-page-wide">
+            <div class="conferencia-header">
+              <h1 class="conferencia-title">Conferencia e Complementacao do Polo Outorgante</h1>
+              <p class="conferencia-subtitle">
+                Confira todos os dados e preencha os campos faltantes.
+              </p>
+            </div>
+
+            <div class="conferencia-tabs tabs">
+              <div class="conferencia-tabs-list tabs-list tabs-list-full">
+                <button class="conferencia-tab tabs-trigger is-active" data-tab="natural">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                  </svg>
+                  Pessoa Natural
+                </button>
+                <button class="conferencia-tab tabs-trigger" data-tab="juridica">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/>
+                    <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/>
+                    <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/>
+                    <path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/>
+                  </svg>
+                  Pessoa Juridica
+                </button>
+              </div>
+
+              <!-- TAB: PESSOA NATURAL - Conteudo renderizado via JavaScript -->
+              <div class="conferencia-tab-content tabs-content active" id="tab-natural" data-tab="natural">
+                <!-- Conteudo sera inserido pelo componente -->
+                <div class="loading-placeholder">Carregando...</div>
+              </div>
+
+              <!-- TAB: PESSOA JURIDICA - Conteudo renderizado via JavaScript -->
+              <div class="conferencia-tab-content tabs-content" id="tab-juridica" data-tab="juridica">
+                <!-- Conteudo sera inserido pelo componente -->
+                <div class="loading-placeholder">Carregando...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-footer">
+          <div class="page-footer-left">
+            <a href="upload-outorgantes.html" class="btn btn-outline">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15 18-6-6 6-6"/>
+              </svg>
+              Voltar
+            </a>
+          </div>
+          <div class="page-footer-right">
+            <button class="btn btn-secondary">Salvar rascunho</button>
+            <a href="upload-outorgados.html" class="btn btn-primary">
+              Avancar
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m9 18 6-6-6-6"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/interactions.js"></script>
+  <script src="../js/form-validation.js"></script>
+  <script type="module">
+    // Importar componentes e modulos
+    import { initConferenciaComponents } from '../js/components/index.js';
+    import { initDatabase } from '../js/database/db-config.js';
+    import { OrdensRepository } from '../js/database/ordens-repository.js';
+    import { PessoasRepository } from '../js/database/pessoas-repository.js';
+    import { FieldController } from '../js/dynamic-fields/field-controller.js';
+    import { DataSync, SessionManager } from '../js/data-sync.js';
+
+    // Dados de exemplo para pre-preenchimento (sera substituido por dados reais do banco)
+    const dadosExemplo = {
+      nome: 'FULANO DE TAL',
+      cpf: '000.000.000-00',
+      rg: '00.000.000',
+      orgao_emissor_rg: 'SSP',
+      estado_emissor_rg: 'SP',
+      data_emissao_rg: '00/00/0000',
+      nacionalidade: 'BRASILEIRO',
+      profissao: 'ESTUDANTE',
+      data_nascimento: '05/05/1995',
+      data_obito: '',
+      cnh: '000000000000',
+      orgao_emissor_cnh: 'DETRAN-SP',
+      logradouro: 'RUA EXEMPLO',
+      numero: '000',
+      complemento: '',
+      bairro: 'CENTRO',
+      cidade: 'SAO PAULO',
+      estado: 'SP',
+      cep: '00000-000',
+      email: 'email@exemplo.com',
+      telefone: '+55 (11) 00000-0000'
+    };
+
+    // Inicializacao da pagina
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        // Inicializa componentes de conferencia
+        initConferenciaComponents({
+          tipo: 'outorgante',
+          dadosPessoaNatural: dadosExemplo,
+          dadosPessoaJuridica: {}
+        });
+
+        // Inicializa banco de dados
+        await initDatabase();
+
+        // Obtem ordem atual
+        const ordemAtual = await SessionManager.getOrCreateOrdem();
+        const ordemId = ordemAtual?.id;
+
+        if (ordemId) {
+          // Atualiza protocolo na sidebar e header
+          document.querySelectorAll('.sidebar-protocol-number, .header-protocol-number').forEach(el => {
+            el.textContent = ordemAtual.protocolo;
+          });
+        }
+
+        // Inicializa FieldController para pessoa natural (campos condicionais)
+        const tabNatural = document.getElementById('tab-natural');
+        if (tabNatural) {
+          const controllerNatural = new FieldController(tabNatural, 'pessoa_natural');
+          controllerNatural.init();
+        }
+
+        // Inicializa FieldController para pessoa juridica
+        const tabJuridica = document.getElementById('tab-juridica');
+        if (tabJuridica) {
+          const controllerJuridica = new FieldController(tabJuridica, 'pessoa_juridica');
+          controllerJuridica.init();
+        }
+
+        // Carrega outorgantes existentes
+        if (ordemId) {
+          const outorgantes = await PessoasRepository.listarOutorgantes(ordemId);
+          if (outorgantes.length > 0) {
+            console.log('Outorgantes encontrados:', outorgantes.length);
+            // TODO: Popular formulario com dados do banco
+          }
+        }
+
+        // Configura botao de salvar rascunho
+        const btnSalvar = document.querySelector('.btn-secondary');
+        if (btnSalvar) {
+          btnSalvar.addEventListener('click', async () => {
+            const form = document.querySelector('#tab-natural.active, #tab-juridica.active')?.closest('.conferencia-tab-content') || tabNatural;
+            const dataSync = new DataSync(ordemId, form);
+            await dataSync.saveToDatabase('outorgante');
+            alert('Rascunho salvo com sucesso!');
+          });
+        }
+
+        // Configura botao de avancar
+        const btnAvancar = document.querySelector('.btn-primary');
+        if (btnAvancar && ordemId) {
+          btnAvancar.addEventListener('click', async (e) => {
+            e.preventDefault();
+            const form = tabNatural;
+            const dataSync = new DataSync(ordemId, form);
+            await dataSync.validateAndProceed('upload-outorgados.html', 'outorgante');
+          });
+        }
+
+        console.log('Pagina de conferencia de outorgantes inicializada com componentes');
+
+      } catch (error) {
+        console.error('Erro ao inicializar pagina:', error);
+      }
+    });
+  </script>
+</body>
+</html>

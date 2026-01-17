@@ -1,0 +1,474 @@
+/**
+ * Conferencia Enhanced Styles
+ * Sistema de Minutas para Cartório
+ *
+ * Visual refinement for pessoa natural data display
+ * Sophisticated, modern aesthetic with improved hierarchy
+ */
+
+/* ========================================
+   ENHANCED VISUAL DESIGN SYSTEM
+   ======================================== */
+
+/* Pessoa Natural - Premium Card Design */
+.pn-data-display {
+  position: relative;
+  animation: slideInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Enhanced Two Column Layout */
+.pn-two-column-layout {
+  display: grid;
+  grid-template-columns: minmax(380px, 0.95fr) minmax(500px, 1.8fr);
+  gap: var(--space-6);
+  margin-bottom: var(--space-6);
+  align-items: start;
+}
+
+@media (max-width: 1150px) {
+  .pn-two-column-layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+}
+
+/* Premium Section Card */
+.pn-section-card {
+  background: linear-gradient(135deg,
+    hsl(var(--card)) 0%,
+    hsl(var(--card) / 0.95) 100%);
+  border: 1px solid hsl(var(--border) / 0.6);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  box-shadow:
+    0 1px 3px 0 hsl(var(--foreground) / 0.04),
+    0 1px 2px -1px hsl(var(--foreground) / 0.04);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  animation: fadeIn 0.4s ease-out backwards;
+}
+
+.pn-section-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg,
+    hsl(var(--primary)) 0%,
+    hsl(var(--primary) / 0.6) 50%,
+    hsl(var(--primary) / 0) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.pn-section-card:hover::before {
+  opacity: 1;
+}
+
+.pn-section-card:hover {
+  border-color: hsl(var(--border) / 0.8);
+  box-shadow:
+    0 4px 12px 0 hsl(var(--foreground) / 0.06),
+    0 2px 4px -2px hsl(var(--foreground) / 0.06);
+  transform: translateY(-2px);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Stagger animation delays */
+.pn-section-card:nth-child(1) { animation-delay: 0.05s; }
+.pn-section-card:nth-child(2) { animation-delay: 0.1s; }
+.pn-section-card:nth-child(3) { animation-delay: 0.15s; }
+.pn-section-card:nth-child(4) { animation-delay: 0.2s; }
+
+/* Section Title with Icon */
+.pn-section-title {
+  font-size: var(--text-lg);
+  font-weight: 650;
+  color: hsl(var(--foreground));
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-3);
+  border-bottom: 1.5px solid hsl(var(--border) / 0.5);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  position: relative;
+}
+
+.pn-section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -1.5px;
+  left: 0;
+  width: 48px;
+  height: 1.5px;
+  background: hsl(var(--primary));
+}
+
+.pn-section-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg,
+    hsl(var(--primary) / 0.12) 0%,
+    hsl(var(--primary) / 0.06) 100%);
+  border-radius: var(--radius-md);
+  color: hsl(var(--primary));
+  flex-shrink: 0;
+}
+
+.pn-section-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Enhanced Form Groups */
+.pn-form-group {
+  margin-bottom: var(--space-4);
+  animation: slideInField 0.4s ease-out backwards;
+}
+
+.pn-form-group:last-child {
+  margin-bottom: 0;
+}
+
+@keyframes slideInField {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Stagger field animations */
+.pn-form-group:nth-child(1) { animation-delay: 0.05s; }
+.pn-form-group:nth-child(2) { animation-delay: 0.08s; }
+.pn-form-group:nth-child(3) { animation-delay: 0.11s; }
+.pn-form-group:nth-child(4) { animation-delay: 0.14s; }
+.pn-form-group:nth-child(5) { animation-delay: 0.17s; }
+.pn-form-group:nth-child(6) { animation-delay: 0.20s; }
+.pn-form-group:nth-child(7) { animation-delay: 0.23s; }
+.pn-form-group:nth-child(8) { animation-delay: 0.26s; }
+
+/* Refined Form Labels */
+.pn-form-label {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: hsl(var(--muted-foreground) / 0.85);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: var(--space-2);
+  transition: color 0.2s ease;
+}
+
+/* Premium Form Inputs */
+.pn-form-input {
+  width: 100%;
+  padding: var(--space-2-5) var(--space-3-5);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--background));
+  border: 1.5px solid hsl(var(--border) / 0.5);
+  border-radius: var(--radius-md);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+}
+
+.pn-form-input:hover {
+  border-color: hsl(var(--border) / 0.8);
+}
+
+.pn-form-input:focus {
+  border-color: hsl(var(--primary));
+  background-color: hsl(var(--background));
+  box-shadow: 0 0 0 3px hsl(var(--primary) / 0.08);
+}
+
+.pn-form-input:focus + .pn-form-label {
+  color: hsl(var(--primary));
+}
+
+.pn-form-input::placeholder {
+  color: hsl(var(--muted-foreground) / 0.4);
+}
+
+/* Enhanced Field Grid */
+.pn-field-grid {
+  display: grid;
+  gap: var(--space-4);
+  margin-bottom: var(--space-1);
+}
+
+.pn-field-grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media (max-width: 640px) {
+  .pn-field-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Certidões Section - Enhanced */
+.pn-certidoes-section {
+  display: grid;
+  grid-template-columns: minmax(320px, 1fr) minmax(480px, 2fr);
+  gap: var(--space-6);
+  margin-top: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+
+@media (max-width: 900px) {
+  .pn-certidoes-section {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+}
+
+/* Premium Certidão Card */
+.pn-certidao-card {
+  background: linear-gradient(135deg,
+    hsl(var(--muted) / 0.35) 0%,
+    hsl(var(--muted) / 0.2) 100%);
+  border: 1.5px solid hsl(var(--border) / 0.6);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: fadeIn 0.5s ease-out backwards;
+}
+
+.pn-certidao-card:nth-child(1) { animation-delay: 0.25s; }
+.pn-certidao-card:nth-child(2) { animation-delay: 0.3s; }
+
+.pn-certidao-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg,
+    hsl(var(--primary)) 0%,
+    hsl(var(--primary) / 0.4) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.pn-certidao-card:hover::before {
+  opacity: 1;
+}
+
+.pn-certidao-card:hover {
+  border-color: hsl(var(--border));
+  background: linear-gradient(135deg,
+    hsl(var(--muted) / 0.4) 0%,
+    hsl(var(--muted) / 0.25) 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px 0 hsl(var(--foreground) / 0.05);
+}
+
+/* Certidão Card Title */
+.pn-certidao-title {
+  font-size: var(--text-base);
+  font-weight: 650;
+  color: hsl(var(--foreground));
+  letter-spacing: -0.01em;
+  margin-bottom: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2-5);
+}
+
+.pn-certidao-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: hsl(var(--primary) / 0.1);
+  border-radius: var(--radius-sm);
+  color: hsl(var(--primary));
+  flex-shrink: 0;
+}
+
+.pn-certidao-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Enhanced Add Person Button */
+.pn-add-person-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2-5);
+  width: 100%;
+  padding: var(--space-5);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: hsl(var(--muted-foreground));
+  background: linear-gradient(135deg,
+    hsl(var(--muted) / 0.2) 0%,
+    hsl(var(--muted) / 0.1) 100%);
+  border: 2px dashed hsl(var(--border) / 0.5);
+  border-radius: var(--radius-xl);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  margin-top: var(--space-6);
+}
+
+.pn-add-person-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg,
+    hsl(var(--primary) / 0.08) 0%,
+    hsl(var(--primary) / 0.04) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.pn-add-person-btn:hover {
+  color: hsl(var(--primary));
+  border-color: hsl(var(--primary) / 0.5);
+  border-style: solid;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px 0 hsl(var(--primary) / 0.1);
+}
+
+.pn-add-person-btn:hover::before {
+  opacity: 1;
+}
+
+.pn-add-person-btn svg {
+  width: 20px;
+  height: 20px;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.pn-add-person-btn:hover svg {
+  transform: scale(1.1) rotate(90deg);
+}
+
+.pn-add-person-btn span {
+  position: relative;
+  z-index: 1;
+}
+
+/* Person Type Label - Enhanced */
+.pn-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: hsl(var(--primary));
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: var(--space-5);
+  padding: var(--space-2) var(--space-4);
+  background: linear-gradient(135deg,
+    hsl(var(--primary) / 0.12) 0%,
+    hsl(var(--primary) / 0.06) 100%);
+  border: 1px solid hsl(var(--primary) / 0.2);
+  border-radius: var(--radius-full);
+  animation: slideInBadge 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideInBadge {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.pn-type-badge svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Column Stack Layout */
+.pn-column-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* Micro-interactions */
+.pn-form-group:hover .pn-form-label {
+  color: hsl(var(--foreground) / 0.9);
+}
+
+/* Focus within enhancement */
+.pn-section-card:focus-within {
+  border-color: hsl(var(--primary) / 0.3);
+  box-shadow:
+    0 0 0 3px hsl(var(--primary) / 0.06),
+    0 4px 12px 0 hsl(var(--foreground) / 0.06);
+}
+
+/* Responsive typography scaling */
+@media (max-width: 768px) {
+  .pn-section-title {
+    font-size: var(--text-base);
+  }
+
+  .pn-certidao-title {
+    font-size: var(--text-sm);
+  }
+}
+
+/* Print-friendly styles */
+@media print {
+  .pn-section-card,
+  .pn-certidao-card {
+    box-shadow: none;
+    border: 1px solid #ddd;
+    break-inside: avoid;
+  }
+
+  .pn-add-person-btn {
+    display: none;
+  }
+}

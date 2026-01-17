@@ -1,0 +1,437 @@
+/**
+ * Modal/Dialog Components
+ * Sistema de Minutas para Cartório
+ *
+ * Overlay dialogs and modals
+ */
+
+/* ========================================
+   MODAL OVERLAY (Backdrop)
+   ======================================== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal-backdrop);
+  background-color: hsl(var(--foreground) / 0.8);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--duration-200) var(--ease-out),
+              visibility var(--duration-200) var(--ease-out);
+}
+
+.modal-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ========================================
+   MODAL CONTAINER
+   ======================================== */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--duration-200) var(--ease-out),
+              visibility var(--duration-200) var(--ease-out);
+}
+
+.modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* ========================================
+   MODAL CONTENT
+   ======================================== */
+
+.modal-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 32rem;
+  max-height: calc(100vh - var(--space-8));
+  background-color: hsl(var(--background));
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  overflow: hidden;
+  transform: scale(0.95) translateY(10px);
+  transition: transform var(--duration-200) var(--ease-out);
+}
+
+.modal.is-open .modal-content {
+  transform: scale(1) translateY(0);
+}
+
+/* ========================================
+   MODAL SIZES
+   ======================================== */
+
+.modal-sm .modal-content {
+  max-width: 24rem;
+}
+
+.modal-md .modal-content {
+  max-width: 32rem;
+}
+
+.modal-lg .modal-content {
+  max-width: 48rem;
+}
+
+.modal-xl .modal-content {
+  max-width: 64rem;
+}
+
+.modal-full .modal-content {
+  max-width: calc(100vw - var(--space-8));
+  max-height: calc(100vh - var(--space-8));
+}
+
+/* ========================================
+   MODAL SECTIONS
+   ======================================== */
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.modal-header-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.modal-title {
+  font-size: var(--text-lg);
+  font-weight: var(--font-semibold);
+  color: hsl(var(--foreground));
+  line-height: var(--leading-tight);
+}
+
+.modal-description {
+  font-size: var(--text-sm);
+  color: hsl(var(--muted-foreground));
+  margin-top: var(--space-1);
+  line-height: var(--leading-relaxed);
+}
+
+.modal-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-md);
+  color: hsl(var(--muted-foreground));
+  cursor: pointer;
+  transition: var(--transition-colors);
+  flex-shrink: 0;
+}
+
+.modal-close:hover {
+  background-color: hsl(var(--muted));
+  color: hsl(var(--foreground));
+}
+
+.modal-close svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.modal-body {
+  flex: 1;
+  padding: var(--space-6);
+  overflow-y: auto;
+}
+
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  border-top: 1px solid hsl(var(--border));
+  background-color: hsl(var(--muted) / 0.3);
+}
+
+.modal-footer-between {
+  justify-content: space-between;
+}
+
+/* ========================================
+   SIMPLE MODAL (No sections)
+   ======================================== */
+
+.modal-simple .modal-content {
+  padding: var(--space-6);
+}
+
+.modal-simple .modal-close {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+}
+
+/* ========================================
+   CENTERED MODAL (Centered content)
+   ======================================== */
+
+.modal-centered .modal-content {
+  text-align: center;
+}
+
+.modal-centered .modal-header {
+  flex-direction: column;
+  align-items: center;
+}
+
+.modal-centered .modal-close {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+}
+
+.modal-centered .modal-footer {
+  justify-content: center;
+}
+
+/* ========================================
+   ALERT DIALOG (Confirmation modal)
+   ======================================== */
+
+.alert-dialog .modal-content {
+  max-width: 28rem;
+}
+
+.alert-dialog-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  margin: 0 auto var(--space-4);
+  border-radius: var(--radius-full);
+}
+
+.alert-dialog-icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.alert-dialog-icon-warning {
+  background-color: hsl(var(--warning-light));
+  color: hsl(var(--warning));
+}
+
+.alert-dialog-icon-destructive {
+  background-color: hsl(var(--destructive-light));
+  color: hsl(var(--destructive));
+}
+
+.alert-dialog-icon-success {
+  background-color: hsl(var(--success-light));
+  color: hsl(var(--success));
+}
+
+.alert-dialog-icon-info {
+  background-color: hsl(var(--info-light));
+  color: hsl(var(--info));
+}
+
+/* ========================================
+   DRAWER (Side modal)
+   ======================================== */
+
+.drawer {
+  align-items: stretch;
+  justify-content: flex-end;
+  padding: 0;
+}
+
+.drawer .modal-content {
+  max-width: 400px;
+  max-height: 100vh;
+  height: 100vh;
+  border-radius: var(--radius-xl) 0 0 var(--radius-xl);
+  transform: translateX(100%);
+}
+
+.drawer.is-open .modal-content {
+  transform: translateX(0);
+}
+
+/* Left drawer */
+.drawer-left {
+  justify-content: flex-start;
+}
+
+.drawer-left .modal-content {
+  border-radius: 0 var(--radius-xl) var(--radius-xl) 0;
+  transform: translateX(-100%);
+}
+
+.drawer-left.is-open .modal-content {
+  transform: translateX(0);
+}
+
+/* Bottom drawer */
+.drawer-bottom {
+  align-items: flex-end;
+  justify-content: stretch;
+}
+
+.drawer-bottom .modal-content {
+  max-width: 100%;
+  max-height: 90vh;
+  height: auto;
+  width: 100%;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  transform: translateY(100%);
+}
+
+.drawer-bottom.is-open .modal-content {
+  transform: translateY(0);
+}
+
+/* ========================================
+   SHEET (Modal from edge)
+   ======================================== */
+
+.sheet {
+  padding: 0;
+}
+
+.sheet .modal-content {
+  position: absolute;
+  border-radius: 0;
+}
+
+/* Sheet positions */
+.sheet-top .modal-content {
+  top: 0;
+  left: 0;
+  right: 0;
+  max-height: 50vh;
+  transform: translateY(-100%);
+}
+
+.sheet-top.is-open .modal-content {
+  transform: translateY(0);
+}
+
+.sheet-bottom .modal-content {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  max-height: 50vh;
+  transform: translateY(100%);
+}
+
+.sheet-bottom.is-open .modal-content {
+  transform: translateY(0);
+}
+
+/* ========================================
+   MODAL WITH IMAGE
+   ======================================== */
+
+.modal-image-header {
+  position: relative;
+  height: 200px;
+  background-color: hsl(var(--muted));
+  overflow: hidden;
+}
+
+.modal-image-header img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modal-image-header .modal-close {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  background-color: hsl(var(--background) / 0.9);
+}
+
+/* ========================================
+   SCROLLABLE MODAL
+   ======================================== */
+
+.modal-scrollable .modal-body {
+  overflow-y: auto;
+}
+
+/* Custom scrollbar for modal */
+.modal-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+  background-color: hsl(var(--muted-foreground) / 0.2);
+  border-radius: var(--radius-full);
+}
+
+.modal-body::-webkit-scrollbar-thumb:hover {
+  background-color: hsl(var(--muted-foreground) / 0.3);
+}
+
+/* ========================================
+   LOADING STATE
+   ======================================== */
+
+.modal-loading .modal-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+}
+
+.modal-spinner {
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid hsl(var(--muted));
+  border-top-color: hsl(var(--primary));
+  border-radius: var(--radius-full);
+  animation: modal-spin 0.8s linear infinite;
+}
+
+@keyframes modal-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ========================================
+   FOCUS TRAP
+   ======================================== */
+
+.modal-content:focus {
+  outline: none;
+}
+
+/* Focus styles for modal elements */
+.modal-content :focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}

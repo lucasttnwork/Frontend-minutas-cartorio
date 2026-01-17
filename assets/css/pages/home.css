@@ -1,0 +1,341 @@
+/**
+ * Home Page Styles
+ * Sistema de Minutas para Cartório
+ *
+ * Página inicial para criação de ordem de serviço
+ */
+
+/* ========================================
+   HOME LAYOUT
+   ======================================== */
+
+.home-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.home-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .home-content {
+    padding: var(--space-10);
+  }
+}
+
+/* ========================================
+   CREATE ORDER CARD
+   ======================================== */
+
+.create-order-card {
+  width: 100%;
+  max-width: 480px;
+  background-color: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.create-order-header {
+  padding: var(--space-8) var(--space-8) var(--space-6);
+  text-align: center;
+}
+
+.create-order-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto var(--space-4);
+  background-color: hsl(var(--primary) / 0.1);
+  border-radius: var(--radius-xl);
+  color: hsl(var(--primary));
+}
+
+.create-order-icon svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+.create-order-title {
+  font-size: var(--text-2xl);
+  font-weight: var(--font-bold);
+  color: hsl(var(--foreground));
+  margin-bottom: var(--space-2);
+}
+
+.create-order-description {
+  font-size: var(--text-sm);
+  color: hsl(var(--muted-foreground));
+  line-height: var(--leading-relaxed);
+}
+
+.create-order-body {
+  padding: 0 var(--space-8) var(--space-8);
+}
+
+.create-order-footer {
+  padding: var(--space-6) var(--space-8);
+  background-color: hsl(var(--muted) / 0.3);
+  border-top: 1px solid hsl(var(--border));
+}
+
+/* ========================================
+   PROTOCOL INPUT
+   ======================================== */
+
+.protocol-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.protocol-label {
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: hsl(var(--foreground));
+}
+
+.protocol-input-wrapper {
+  position: relative;
+}
+
+.protocol-input {
+  width: 100%;
+  height: 3.5rem;
+  padding: 0 var(--space-4) 0 var(--space-12);
+  font-size: var(--text-lg);
+  font-weight: var(--font-medium);
+  font-family: var(--font-mono);
+  letter-spacing: var(--tracking-wide);
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--background));
+  border: 2px solid hsl(var(--border));
+  border-radius: var(--radius-lg);
+  transition: border-color var(--duration-150) var(--ease-in-out),
+              box-shadow var(--duration-150) var(--ease-in-out);
+}
+
+.protocol-input::placeholder {
+  color: hsl(var(--muted-foreground));
+  font-weight: var(--font-normal);
+  letter-spacing: normal;
+}
+
+.protocol-input:focus {
+  border-color: hsl(var(--primary));
+  box-shadow: 0 0 0 4px hsl(var(--primary) / 0.1);
+  outline: none;
+}
+
+.protocol-input-icon {
+  position: absolute;
+  left: var(--space-4);
+  top: 50%;
+  transform: translateY(-50%);
+  color: hsl(var(--muted-foreground));
+}
+
+.protocol-input-icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* ========================================
+   CREATE ORDER BUTTON
+   ======================================== */
+
+.create-order-btn {
+  width: 100%;
+  height: 3rem;
+  font-size: var(--text-base);
+  font-weight: var(--font-semibold);
+  margin-top: var(--space-4);
+}
+
+/* ========================================
+   RECENT ORDERS (Optional)
+   ======================================== */
+
+.recent-orders {
+  margin-top: var(--space-8);
+}
+
+.recent-orders-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: hsl(var(--muted-foreground));
+  margin-bottom: var(--space-3);
+}
+
+.recent-orders-title svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.recent-orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.recent-order-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+  background-color: hsl(var(--muted) / 0.5);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: var(--transition-colors);
+}
+
+.recent-order-item:hover {
+  background-color: hsl(var(--muted));
+}
+
+.recent-order-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.recent-order-number {
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  font-family: var(--font-mono);
+  color: hsl(var(--foreground));
+}
+
+.recent-order-date {
+  font-size: var(--text-xs);
+  color: hsl(var(--muted-foreground));
+}
+
+.recent-order-status {
+  font-size: var(--text-xs);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-full);
+}
+
+/* ========================================
+   QUICK STATS (Optional)
+   ======================================== */
+
+.home-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: 1px solid hsl(var(--border));
+}
+
+.home-stat {
+  text-align: center;
+}
+
+.home-stat-value {
+  font-size: var(--text-2xl);
+  font-weight: var(--font-bold);
+  color: hsl(var(--foreground));
+}
+
+.home-stat-label {
+  font-size: var(--text-xs);
+  color: hsl(var(--muted-foreground));
+  margin-top: var(--space-1);
+}
+
+/* ========================================
+   WELCOME SECTION
+   ======================================== */
+
+.welcome-section {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto var(--space-8);
+}
+
+.welcome-title {
+  font-size: var(--text-4xl);
+  font-weight: var(--font-bold);
+  color: hsl(var(--foreground));
+  margin-bottom: var(--space-4);
+}
+
+.welcome-title span {
+  color: hsl(var(--primary));
+}
+
+.welcome-description {
+  font-size: var(--text-lg);
+  color: hsl(var(--muted-foreground));
+  line-height: var(--leading-relaxed);
+}
+
+/* ========================================
+   FEATURE CARDS (Optional for landing)
+   ======================================== */
+
+.feature-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--space-6);
+  margin-top: var(--space-8);
+}
+
+.feature-card {
+  padding: var(--space-6);
+  background-color: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius-lg);
+  text-align: center;
+  transition: var(--transition-shadow), var(--transition-transform);
+}
+
+.feature-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.feature-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  margin: 0 auto var(--space-4);
+  background-color: hsl(var(--primary) / 0.1);
+  border-radius: var(--radius-lg);
+  color: hsl(var(--primary));
+}
+
+.feature-card-icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.feature-card-title {
+  font-size: var(--text-base);
+  font-weight: var(--font-semibold);
+  color: hsl(var(--foreground));
+  margin-bottom: var(--space-2);
+}
+
+.feature-card-description {
+  font-size: var(--text-sm);
+  color: hsl(var(--muted-foreground));
+  line-height: var(--leading-relaxed);
+}

@@ -1,0 +1,296 @@
+/* =========================================
+   TABS ENHANCED - Transições e Animações Suaves
+   ========================================= */
+
+/* Melhorias para tabs-trigger */
+.tabs-trigger {
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: transparent;
+  color: hsl(var(--muted-foreground));
+}
+
+.tabs-trigger::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 3px;
+  background: hsl(var(--primary, 221 83% 53%));
+  transform: translateX(-50%);
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 3px 3px 0 0;
+}
+
+.tabs-trigger.is-active::before {
+  width: 100%;
+}
+
+/* Efeito de hover melhorado */
+.tabs-trigger:hover:not(.is-active) {
+  background: hsl(var(--muted) / 0.5);
+  transform: translateY(-2px);
+}
+
+/* Remover estilos da classe 'active' antiga */
+.tabs-trigger.active:not(.is-active) {
+  background: transparent !important;
+  color: hsl(var(--muted-foreground)) !important;
+  font-weight: normal !important;
+  box-shadow: none !important;
+}
+
+/* Apenas is-active deve ter o estilo de selecionado */
+.tabs-trigger.is-active {
+  background: hsl(var(--primary, 221 83% 53%) / 0.08) !important;
+  color: hsl(var(--primary, 221 83% 53%)) !important;
+  font-weight: 600 !important;
+  box-shadow: 0 2px 8px -2px hsl(var(--primary, 221 83% 53%) / 0.15) !important;
+}
+
+/* Ícones dentro das tabs */
+.tabs-trigger svg {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tabs-trigger.is-active svg {
+  transform: scale(1.1);
+}
+
+/* Animação de entrada do conteúdo - suavizada para evitar saltos visuais */
+.tabs-content {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  animation-fill-mode: both;
+  opacity: 0;
+  /* translateY removido para evitar sensação de redimensionamento */
+}
+
+.tabs-content.active {
+  animation-name: tabFadeIn;
+  opacity: 1;
+}
+
+@keyframes tabFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Animação de saída do conteúdo */
+.tabs-content.tab-exit {
+  animation-name: tabFadeOut;
+  animation-duration: 0.15s;
+}
+
+@keyframes tabFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+/* Específico para conferência tabs */
+.conferencia-tabs .tabs-trigger {
+  padding: var(--space-4, 1rem) var(--space-6, 1.5rem);
+  border-radius: var(--radius-lg, 0.75rem);
+  min-height: 64px;
+}
+
+.conferencia-tabs .tabs-list-full {
+  gap: var(--space-2, 0.5rem);
+  padding: var(--space-2, 0.5rem);
+  background: hsl(var(--muted) / 0.3);
+  border-radius: var(--radius-lg, 0.75rem);
+  margin-bottom: var(--space-6, 1.5rem);
+}
+
+/* Efeito ripple removido - causava confusão visual */
+
+/* Badge de tipo de pessoa */
+.person-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2, 0.5rem);
+  padding: var(--space-2, 0.5rem) var(--space-4, 1rem);
+  background: hsl(var(--primary, 221 83% 53%) / 0.1);
+  color: hsl(var(--primary, 221 83% 53%));
+  border-radius: var(--radius-full, 9999px);
+  font-weight: 600;
+  font-size: var(--text-sm, 0.875rem);
+  margin-bottom: var(--space-6, 1.5rem);
+  border: 2px solid hsl(var(--primary, 221 83% 53%) / 0.2);
+  animation: badgeFadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes badgeFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.person-type-badge svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Smooth transitions para cards de pessoa */
+.pessoa-data-display,
+.qualificacao-card,
+.registro-societario-card {
+  animation: cardSlideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes cardSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Stagger animation removido para evitar movimento vertical
+   que causa sensação de redimensionamento de tela */
+.tabs-content.active > * {
+  /* Animação desabilitada para manter estabilidade visual */
+}
+
+.tabs-content.active > *:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.tabs-content.active > *:nth-child(2) {
+  animation-delay: 0s;
+}
+
+.tabs-content.active > *:nth-child(3) {
+  animation-delay: 0s;
+}
+
+.tabs-content.active > *:nth-child(4) {
+  animation-delay: 0s;
+}
+
+@keyframes staggerIn {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Transição suave para campos de formulário */
+.tabs-content .form-group,
+.tabs-content .form-input,
+.tabs-content .form-select {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Focus states melhorados */
+.tabs-content .form-input:focus,
+.tabs-content .form-select:focus {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px -2px hsl(var(--primary, 221 83% 53%) / 0.2);
+}
+
+/* Loading state para transição */
+.tabs-content.tab-loading {
+  pointer-events: none;
+}
+
+.tabs-content.tab-loading::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: hsl(var(--background) / 0.8);
+  backdrop-filter: blur(2px);
+  z-index: 10;
+  animation: fadeIn 0.2s;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Indicador de tab ativa na lista */
+.tabs-list::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: hsl(var(--primary, 221 83% 53%));
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 3px 3px 0 0;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .conferencia-tabs .tabs-trigger {
+    min-height: 56px;
+    padding: var(--space-3, 0.75rem) var(--space-4, 1rem);
+  }
+
+  .tabs-content.active > * {
+    animation-delay: 0s !important;
+  }
+
+  .conferencia-tabs .tabs-list-full {
+    flex-direction: column;
+  }
+
+  .conferencia-tabs .tabs-trigger {
+    width: 100%;
+  }
+}
+
+/* Dark mode adjustments */
+[data-theme="dark"] .tabs-trigger.is-active {
+  box-shadow: 0 2px 12px -2px hsl(var(--primary, 221 83% 53%) / 0.25);
+}
+
+[data-theme="dark"] .person-type-badge {
+  background: hsl(var(--primary, 221 83% 53%) / 0.15);
+  border-color: hsl(var(--primary, 221 83% 53%) / 0.3);
+}
+
+/* Acessibilidade - motion reduced */
+@media (prefers-reduced-motion: reduce) {
+  .tabs-trigger,
+  .tabs-content,
+  .person-type-badge,
+  .tabs-trigger::before,
+  .tabs-trigger::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .tabs-content.active {
+    opacity: 1;
+    transform: none;
+  }
+}

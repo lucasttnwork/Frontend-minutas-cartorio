@@ -1,0 +1,452 @@
+/**
+ * Accordion Components
+ * Sistema de Minutas para Cartório
+ *
+ * Critical component for conference pages
+ */
+
+/* ========================================
+   BASE ACCORDION
+   ======================================== */
+
+.accordion {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-color: hsl(var(--card));
+}
+
+.accordion-item {
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.accordion-item:last-child {
+  border-bottom: none;
+}
+
+/* ========================================
+   ACCORDION TRIGGER (Header)
+   ======================================== */
+
+.accordion-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--space-4) var(--space-5);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: hsl(var(--foreground));
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color var(--duration-150) var(--ease-in-out);
+}
+
+.accordion-trigger:hover {
+  background-color: hsl(var(--muted) / 0.5);
+}
+
+.accordion-trigger:focus-visible {
+  outline: none;
+  background-color: hsl(var(--muted));
+}
+
+/* Trigger icon */
+.accordion-trigger-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: hsl(var(--muted-foreground));
+  transition: transform var(--duration-200) var(--ease-in-out);
+  flex-shrink: 0;
+}
+
+.accordion-trigger-icon svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Expanded state */
+.accordion-item.is-open .accordion-trigger-icon {
+  transform: rotate(180deg);
+}
+
+/* Trigger content wrapper */
+.accordion-trigger-content {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex: 1;
+  min-width: 0;
+}
+
+.accordion-trigger-title {
+  font-weight: var(--font-medium);
+  color: hsl(var(--foreground));
+}
+
+.accordion-trigger-subtitle {
+  font-size: var(--text-xs);
+  font-weight: var(--font-normal);
+  color: hsl(var(--muted-foreground));
+}
+
+/* ========================================
+   ACCORDION CONTENT
+   ======================================== */
+
+.accordion-content {
+  display: none;
+  padding: 0 var(--space-5) var(--space-5);
+  animation: accordion-slide-down var(--duration-200) var(--ease-out);
+}
+
+.accordion-item.is-open .accordion-content {
+  display: block;
+}
+
+.accordion-content-inner {
+  padding-top: var(--space-4);
+  border-top: 1px solid hsl(var(--border));
+}
+
+@keyframes accordion-slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================
+   ACCORDION VARIANTS
+   ======================================== */
+
+/* Separated - Each item is a standalone card */
+.accordion-separated {
+  border: none;
+  background: transparent;
+  gap: var(--space-4);
+}
+
+.accordion-separated .accordion-item {
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius-lg);
+  background-color: hsl(var(--card));
+  overflow: hidden;
+}
+
+/* Flush - No outer border */
+.accordion-flush {
+  border: none;
+  border-radius: 0;
+}
+
+.accordion-flush .accordion-item:first-child {
+  border-top: 1px solid hsl(var(--border));
+}
+
+/* Ghost - Minimal styling */
+.accordion-ghost {
+  border: none;
+  background: transparent;
+}
+
+.accordion-ghost .accordion-item {
+  border-bottom: 1px solid hsl(var(--border) / 0.5);
+}
+
+.accordion-ghost .accordion-trigger {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.accordion-ghost .accordion-content {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* ========================================
+   ACCORDION WITH ICON
+   ======================================== */
+
+.accordion-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  background-color: hsl(var(--muted));
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+
+.accordion-icon svg {
+  width: 1rem;
+  height: 1rem;
+  color: hsl(var(--muted-foreground));
+}
+
+/* Icon colors */
+.accordion-icon-primary {
+  background-color: hsl(var(--primary) / 0.1);
+}
+
+.accordion-icon-primary svg {
+  color: hsl(var(--primary));
+}
+
+.accordion-icon-success {
+  background-color: hsl(var(--success-light));
+}
+
+.accordion-icon-success svg {
+  color: hsl(var(--success));
+}
+
+.accordion-icon-warning {
+  background-color: hsl(var(--warning-light));
+}
+
+.accordion-icon-warning svg {
+  color: hsl(var(--warning));
+}
+
+.accordion-icon-destructive {
+  background-color: hsl(var(--destructive-light));
+}
+
+.accordion-icon-destructive svg {
+  color: hsl(var(--destructive));
+}
+
+/* ========================================
+   ACCORDION STATUS INDICATOR
+   ======================================== */
+
+.accordion-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: var(--font-medium);
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.accordion-status-pending {
+  background-color: hsl(var(--warning-light));
+  color: hsl(var(--warning));
+}
+
+.accordion-status-complete {
+  background-color: hsl(var(--success-light));
+  color: hsl(var(--success));
+}
+
+.accordion-status-error {
+  background-color: hsl(var(--destructive-light));
+  color: hsl(var(--destructive));
+}
+
+/* ========================================
+   NESTED ACCORDION (Sub-accordion)
+   ======================================== */
+
+.accordion-nested {
+  margin-top: var(--space-4);
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius-md);
+  background-color: hsl(var(--muted) / 0.3);
+}
+
+.accordion-nested .accordion-trigger {
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.accordion-nested .accordion-content {
+  padding: 0 var(--space-4) var(--space-4);
+}
+
+.accordion-nested .accordion-content-inner {
+  padding-top: var(--space-3);
+}
+
+/* ========================================
+   ACCORDION ACTIONS
+   ======================================== */
+
+.accordion-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+  padding-left: var(--space-4);
+}
+
+.accordion-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-md);
+  color: hsl(var(--muted-foreground));
+  cursor: pointer;
+  transition: var(--transition-colors);
+}
+
+.accordion-action-btn:hover {
+  background-color: hsl(var(--muted));
+  color: hsl(var(--foreground));
+}
+
+.accordion-action-btn svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* ========================================
+   ACCORDION FORM LAYOUT
+   ======================================== */
+
+.accordion-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.accordion-form-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.accordion-form-section-title {
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  color: hsl(var(--muted-foreground));
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+/* ========================================
+   ACCORDION PERSON HEADER
+   ======================================== */
+
+.accordion-person {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.accordion-person-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background-color: hsl(var(--primary) / 0.1);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: hsl(var(--primary));
+  flex-shrink: 0;
+}
+
+.accordion-person-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.accordion-person-name {
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: hsl(var(--foreground));
+  line-height: var(--leading-tight);
+}
+
+.accordion-person-role {
+  font-size: var(--text-xs);
+  color: hsl(var(--muted-foreground));
+  margin-top: var(--space-0-5);
+}
+
+/* ========================================
+   ACCORDION PROPERTY HEADER
+   ======================================== */
+
+.accordion-property {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.accordion-property-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background-color: hsl(var(--muted));
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+
+.accordion-property-icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.accordion-property-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.accordion-property-title {
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: hsl(var(--foreground));
+  line-height: var(--leading-tight);
+}
+
+.accordion-property-subtitle {
+  font-size: var(--text-xs);
+  color: hsl(var(--muted-foreground));
+  margin-top: var(--space-0-5);
+}
+
+/* ========================================
+   ACCORDION COUNT BADGE
+   ======================================== */
+
+.accordion-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding: 0 var(--space-1-5);
+  font-size: var(--text-xs);
+  font-weight: var(--font-medium);
+  color: hsl(var(--muted-foreground));
+  background-color: hsl(var(--muted));
+  border-radius: var(--radius-full);
+}

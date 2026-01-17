@@ -1,0 +1,271 @@
+/**
+ * Footer Component
+ * Sistema de Minutas para Cartório
+ *
+ * Global footer
+ */
+
+/* ========================================
+   FOOTER
+   ======================================== */
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-6);
+  background-color: hsl(var(--background));
+  border-top: 1px solid hsl(var(--border));
+}
+
+@media (min-width: 768px) {
+  .footer {
+    padding: var(--space-4) var(--space-8);
+  }
+}
+
+@media (min-width: 1024px) {
+  .footer {
+    padding: var(--space-4) var(--space-10);
+  }
+}
+
+/* ========================================
+   FOOTER SECTIONS
+   ======================================== */
+
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.footer-center {
+  display: none;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .footer-center {
+    display: flex;
+  }
+}
+
+.footer-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+/* ========================================
+   FOOTER COPYRIGHT
+   ======================================== */
+
+.footer-copyright {
+  font-size: var(--text-xs);
+  color: hsl(var(--muted-foreground));
+}
+
+.footer-copyright a {
+  color: hsl(var(--foreground));
+  text-decoration: none;
+  transition: var(--transition-colors);
+}
+
+.footer-copyright a:hover {
+  color: hsl(var(--primary));
+}
+
+/* ========================================
+   FOOTER LINKS
+   ======================================== */
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.footer-link {
+  font-size: var(--text-xs);
+  color: hsl(var(--muted-foreground));
+  text-decoration: none;
+  transition: var(--transition-colors);
+}
+
+.footer-link:hover {
+  color: hsl(var(--foreground));
+}
+
+/* ========================================
+   FOOTER VERSION
+   ======================================== */
+
+.footer-version {
+  font-size: var(--text-xs);
+  color: hsl(var(--muted-foreground));
+  font-family: var(--font-mono);
+}
+
+/* ========================================
+   FOOTER VARIANTS
+   ======================================== */
+
+/* Sticky footer */
+.footer-sticky {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-sticky);
+  backdrop-filter: blur(8px);
+  background-color: hsl(var(--background) / 0.95);
+}
+
+/* Minimal footer */
+.footer-minimal {
+  justify-content: center;
+  padding: var(--space-3) var(--space-4);
+}
+
+.footer-minimal .footer-left,
+.footer-minimal .footer-right {
+  display: none;
+}
+
+.footer-minimal .footer-center {
+  display: flex;
+}
+
+/* ========================================
+   FOOTER WITH NAVIGATION
+   ======================================== */
+
+.footer-nav {
+  padding: var(--space-8) var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .footer-nav {
+    padding: var(--space-12) var(--space-8);
+  }
+}
+
+.footer-nav-grid {
+  display: grid;
+  gap: var(--space-8);
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media (min-width: 768px) {
+  .footer-nav-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.footer-nav-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.footer-nav-title {
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: hsl(var(--foreground));
+}
+
+.footer-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.footer-nav-item {
+  font-size: var(--text-sm);
+  color: hsl(var(--muted-foreground));
+  text-decoration: none;
+  transition: var(--transition-colors);
+}
+
+.footer-nav-item:hover {
+  color: hsl(var(--foreground));
+}
+
+/* ========================================
+   FOOTER BOTTOM BAR
+   ======================================== */
+
+.footer-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border-top: 1px solid hsl(var(--border));
+}
+
+@media (min-width: 768px) {
+  .footer-bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: var(--space-4) var(--space-8);
+  }
+}
+
+/* ========================================
+   FOOTER SOCIAL LINKS
+   ======================================== */
+
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.footer-social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-md);
+  color: hsl(var(--muted-foreground));
+  transition: var(--transition-colors);
+}
+
+.footer-social-link:hover {
+  background-color: hsl(var(--muted));
+  color: hsl(var(--foreground));
+}
+
+.footer-social-link svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+/* ========================================
+   FOOTER STATUS INDICATOR
+   ======================================== */
+
+.footer-status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: hsl(var(--muted-foreground));
+}
+
+.footer-status-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--radius-full);
+  background-color: hsl(var(--success));
+}
+
+.footer-status-dot.is-warning {
+  background-color: hsl(var(--warning));
+}
+
+.footer-status-dot.is-error {
+  background-color: hsl(var(--destructive));
+}

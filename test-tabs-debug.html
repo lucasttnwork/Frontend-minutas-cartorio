@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teste - Tabs Melhoradas</title>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/components/toggle.css">
+  <link rel="stylesheet" href="assets/css/components/tabs-enhanced.css">
+  <style>
+    body {
+      padding: 2rem;
+    }
+    .debug-info {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #1a1a1a;
+      color: #fff;
+      padding: 1rem;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 12px;
+      max-width: 300px;
+      z-index: 9999;
+    }
+    .debug-info h4 {
+      margin: 0 0 0.5rem 0;
+      color: #4ade80;
+    }
+    .debug-info p {
+      margin: 0.25rem 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Teste das Tabs de Conferência</h1>
+  <p>Clique nas tabs abaixo e observe o comportamento</p>
+
+  <div class="conferencia-tabs tabs">
+    <div class="conferencia-tabs-list tabs-list tabs-list-full">
+      <button class="conferencia-tab tabs-trigger is-active" data-tab="natural">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+        Pessoa Natural
+      </button>
+      <button class="conferencia-tab tabs-trigger" data-tab="juridica">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/>
+          <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/>
+          <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/>
+        </svg>
+        Pessoa Juridica
+      </button>
+    </div>
+
+    <div class="conferencia-tab-content tabs-content active" id="tab-natural" data-tab="natural">
+      <div class="person-type-badge">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+        Pessoa Natural
+      </div>
+      <div style="padding: 2rem; background: hsl(var(--muted)); border-radius: 8px;">
+        <h3>Conteúdo de Pessoa Natural</h3>
+        <p>Este é o conteúdo para pessoa natural.</p>
+        <p>Deve aparecer com animação suave ao ser selecionado.</p>
+      </div>
+    </div>
+
+    <div class="conferencia-tab-content tabs-content" id="tab-juridica" data-tab="juridica">
+      <div class="person-type-badge">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/>
+          <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/>
+          <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/>
+        </svg>
+        Pessoa Juridica
+      </div>
+      <div style="padding: 2rem; background: hsl(var(--muted)); border-radius: 8px;">
+        <h3>Conteúdo de Pessoa Jurídica</h3>
+        <p>Este é o conteúdo para pessoa jurídica.</p>
+        <p>Deve aparecer com animação suave ao ser selecionado.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="debug-info">
+    <h4>Debug Info</h4>
+    <p>Tab Ativa: <strong id="activeTab">natural</strong></p>
+    <p>Classe Natural: <span id="classNatural">-</span></p>
+    <p>Classe Jurídica: <span id="classJuridica">-</span></p>
+  </div>
+
+  <script src="js/interactions.js"></script>
+  <script>
+    // Debug script
+    function updateDebugInfo() {
+      const natural = document.querySelector('[data-tab="natural"].tabs-trigger');
+      const juridica = document.querySelector('[data-tab="juridica"].tabs-trigger');
+
+      document.getElementById('activeTab').textContent =
+        natural.classList.contains('is-active') ? 'Natural' :
+        juridica.classList.contains('is-active') ? 'Jurídica' : 'Nenhuma';
+
+      document.getElementById('classNatural').textContent = natural.className;
+      document.getElementById('classJuridica').textContent = juridica.className;
+    }
+
+    // Atualizar debug info a cada 100ms
+    setInterval(updateDebugInfo, 100);
+
+    // Log de eventos de mudança de tab
+    document.querySelector('.tabs').addEventListener('tabchange', (e) => {
+      console.log('Tab mudou:', e.detail);
+    });
+  </script>
+</body>
+</html>

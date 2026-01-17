@@ -1,0 +1,346 @@
+/**
+ * Tabs Components
+ * Sistema de Minutas para Cartório
+ *
+ * For Pessoa Natural / Jurídica navigation
+ */
+
+/* ========================================
+   BASE TABS
+   ======================================== */
+
+.tabs {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* ========================================
+   TABS LIST (Navigation)
+   ======================================== */
+
+.tabs-list {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  background-color: hsl(var(--muted));
+  border-radius: var(--radius-lg);
+}
+
+.tabs-list-full {
+  width: 100%;
+}
+
+.tabs-list-full .tabs-trigger {
+  flex: 1;
+}
+
+/* ========================================
+   TABS TRIGGER (Tab Button)
+   ======================================== */
+
+.tabs-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: hsl(var(--muted-foreground));
+  background-color: transparent;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--transition-colors);
+}
+
+.tabs-trigger:hover:not(.is-active):not(.active):not(:disabled) {
+  color: hsl(var(--foreground));
+}
+
+.tabs-trigger:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+.tabs-trigger.is-active,
+.tabs-trigger.active {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  box-shadow: var(--shadow-sm);
+}
+
+.tabs-trigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Tab icon */
+.tabs-trigger svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Tab badge */
+.tabs-trigger .badge {
+  margin-left: var(--space-1);
+}
+
+/* ========================================
+   TABS CONTENT
+   ======================================== */
+
+.tabs-content {
+  display: none;
+  margin-top: var(--space-4);
+  animation: tabs-fade-in var(--duration-200) var(--ease-out);
+}
+
+.tabs-content.is-active,
+.tabs-content.active {
+  display: block;
+}
+
+@keyframes tabs-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================
+   TABS VARIANTS
+   ======================================== */
+
+/* Underline tabs */
+.tabs-underline .tabs-list {
+  background-color: transparent;
+  padding: 0;
+  gap: 0;
+  border-bottom: 1px solid hsl(var(--border));
+  border-radius: 0;
+}
+
+.tabs-underline .tabs-trigger {
+  padding: var(--space-3) var(--space-4);
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+.tabs-underline .tabs-trigger:hover:not(.is-active):not(.active):not(:disabled) {
+  border-bottom-color: hsl(var(--border));
+}
+
+.tabs-underline .tabs-trigger.is-active,
+.tabs-underline .tabs-trigger.active {
+  background-color: transparent;
+  color: hsl(var(--primary));
+  border-bottom-color: hsl(var(--primary));
+  box-shadow: none;
+}
+
+/* Pill tabs */
+.tabs-pills .tabs-list {
+  background-color: transparent;
+  padding: 0;
+  gap: var(--space-2);
+}
+
+.tabs-pills .tabs-trigger {
+  background-color: hsl(var(--muted));
+  border-radius: var(--radius-full);
+}
+
+.tabs-pills .tabs-trigger.is-active,
+.tabs-pills .tabs-trigger.active {
+  background-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+/* Bordered tabs */
+.tabs-bordered .tabs-list {
+  background-color: transparent;
+  padding: 0;
+  gap: 0;
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.tabs-bordered .tabs-trigger {
+  border-radius: 0;
+  border-right: 1px solid hsl(var(--border));
+}
+
+.tabs-bordered .tabs-trigger:last-child {
+  border-right: none;
+}
+
+.tabs-bordered .tabs-trigger.is-active,
+.tabs-bordered .tabs-trigger.active {
+  background-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  box-shadow: none;
+}
+
+/* Ghost tabs */
+.tabs-ghost .tabs-list {
+  background-color: transparent;
+  padding: 0;
+}
+
+.tabs-ghost .tabs-trigger.is-active,
+.tabs-ghost .tabs-trigger.active {
+  background-color: hsl(var(--accent));
+}
+
+/* ========================================
+   TABS SIZES
+   ======================================== */
+
+/* Small */
+.tabs-sm .tabs-trigger {
+  padding: var(--space-1-5) var(--space-3);
+  font-size: var(--text-xs);
+}
+
+.tabs-sm .tabs-trigger svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+/* Large */
+.tabs-lg .tabs-trigger {
+  padding: var(--space-3) var(--space-5);
+  font-size: var(--text-base);
+}
+
+.tabs-lg .tabs-trigger svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* ========================================
+   TABS ORIENTATION
+   ======================================== */
+
+/* Vertical tabs */
+.tabs-vertical {
+  flex-direction: row;
+  gap: var(--space-6);
+}
+
+.tabs-vertical .tabs-list {
+  flex-direction: column;
+  padding: var(--space-2);
+  width: auto;
+  min-width: 180px;
+}
+
+.tabs-vertical .tabs-trigger {
+  justify-content: flex-start;
+  width: 100%;
+}
+
+.tabs-vertical .tabs-content {
+  margin-top: 0;
+  flex: 1;
+}
+
+/* ========================================
+   TABS WITH ICONS
+   ======================================== */
+
+.tabs-icon-only .tabs-trigger {
+  padding: var(--space-2);
+}
+
+.tabs-icon-only .tabs-trigger svg {
+  margin: 0;
+}
+
+/* ========================================
+   TABS IN CARD
+   ======================================== */
+
+.card-tabs .tabs-list {
+  margin: 0 var(--space-6);
+  padding-top: var(--space-4);
+}
+
+.card-tabs .tabs-underline .tabs-list {
+  margin-bottom: 0;
+}
+
+.card-tabs .tabs-content {
+  padding: 0 var(--space-6) var(--space-6);
+  margin-top: 0;
+}
+
+/* ========================================
+   SCROLLABLE TABS
+   ======================================== */
+
+.tabs-scrollable {
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.tabs-scrollable::-webkit-scrollbar {
+  display: none;
+}
+
+.tabs-scrollable .tabs-list {
+  width: max-content;
+  min-width: 100%;
+}
+
+/* ========================================
+   ANIMATED INDICATOR
+   ======================================== */
+
+.tabs-animated {
+  position: relative;
+}
+
+.tabs-animated .tabs-list {
+  position: relative;
+}
+
+.tabs-indicator {
+  position: absolute;
+  bottom: 0;
+  height: 2px;
+  background-color: hsl(var(--primary));
+  transition: left var(--duration-200) var(--ease-in-out),
+              width var(--duration-200) var(--ease-in-out);
+}
+
+/* ========================================
+   CENTERED TABS
+   ======================================== */
+
+.tabs-centered .tabs-list {
+  justify-content: center;
+}
+
+/* ========================================
+   STRETCH TABS
+   ======================================== */
+
+.tabs-stretch .tabs-list {
+  width: 100%;
+}
+
+.tabs-stretch .tabs-trigger {
+  flex: 1;
+}

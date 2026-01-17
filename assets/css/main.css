@@ -1,0 +1,196 @@
+/**
+ * Main CSS Entry Point
+ * Sistema de Minutas para Cartório
+ *
+ * This file imports all CSS modules in the correct order
+ */
+
+/* ========================================
+   DESIGN SYSTEM FOUNDATION
+   Import order matters for CSS cascade
+   ======================================== */
+
+/* 1. Design Tokens (CSS Variables) */
+@import url('design-system/tokens.css');
+
+/* 2. CSS Reset / Normalize */
+@import url('design-system/reset.css');
+
+/* 3. Typography System */
+@import url('design-system/typography.css');
+
+/* 4. Utility Classes */
+@import url('design-system/utilities.css');
+
+/* ========================================
+   COMPONENTS
+   ======================================== */
+
+/* Core UI Components */
+@import url('components/buttons.css');
+@import url('components/inputs.css');
+@import url('components/cards.css');
+@import url('components/accordion.css');
+@import url('components/tabs.css');
+
+/* Additional Components */
+@import url('components/upload.css');
+@import url('components/badges.css');
+@import url('components/alerts.css');
+@import url('components/stepper.css');
+@import url('components/modal.css');
+@import url('components/tooltip.css');
+@import url('components/pessoa-data.css');
+
+/* ========================================
+   LAYOUT
+   ======================================== */
+
+@import url('layout/grid.css');
+@import url('layout/header.css');
+@import url('layout/sidebar.css');
+@import url('layout/main.css');
+@import url('layout/footer.css');
+
+/* ========================================
+   PAGE-SPECIFIC STYLES
+   ======================================== */
+
+@import url('pages/home.css');
+@import url('pages/upload.css');
+@import url('pages/conferencia.css');
+
+/* ========================================
+   GLOBAL STYLES & OVERRIDES
+   ======================================== */
+
+/* App wrapper */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-with-sidebar {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  min-height: 100vh;
+}
+
+@media (max-width: 1024px) {
+  .app-with-sidebar {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Main content wrapper */
+.app-main {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Skip link for accessibility */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  padding: var(--space-3) var(--space-4);
+  background-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  font-weight: var(--font-medium);
+  z-index: calc(var(--z-toast) + 1);
+  transition: top var(--duration-200);
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* Focus trap for modals */
+.focus-trap {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  .sidebar,
+  .header,
+  .footer,
+  .page-footer {
+    display: none !important;
+  }
+
+  .main-content {
+    padding: 0;
+  }
+
+  body {
+    background: white;
+    color: black;
+  }
+
+  .card {
+    box-shadow: none;
+    border: 1px solid #ccc;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --border: 220 13% 30%;
+  }
+
+  .btn,
+  .form-input,
+  .card {
+    border-width: 2px;
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Custom selection color */
+::selection {
+  background-color: hsl(var(--primary) / 0.2);
+  color: hsl(var(--foreground));
+}
+
+/* Placeholder styling */
+::placeholder {
+  color: hsl(var(--muted-foreground));
+  opacity: 1;
+}
+
+/* Autofill styling */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px hsl(var(--background)) inset;
+  -webkit-text-fill-color: hsl(var(--foreground));
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+[data-theme="dark"] input:-webkit-autofill,
+[data-theme="dark"] input:-webkit-autofill:hover,
+[data-theme="dark"] input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px hsl(222 47% 9%) inset;
+}

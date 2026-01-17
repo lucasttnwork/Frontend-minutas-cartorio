@@ -1,0 +1,490 @@
+/**
+ * Alert Components
+ * Sistema de Minutas para Cartório
+ *
+ * Feedback messages and notifications
+ */
+
+/* ========================================
+   BASE ALERT
+   ======================================== */
+
+.alert {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  border: 1px solid hsl(var(--border));
+  background-color: hsl(var(--background));
+}
+
+.alert-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 1px;
+}
+
+.alert-icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.alert-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.alert-title {
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: hsl(var(--foreground));
+  line-height: var(--leading-tight);
+}
+
+.alert-description {
+  font-size: var(--text-sm);
+  color: hsl(var(--muted-foreground));
+  margin-top: var(--space-1);
+  line-height: var(--leading-relaxed);
+}
+
+.alert-actions {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.alert-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: hsl(var(--muted-foreground));
+  cursor: pointer;
+  transition: var(--transition-colors);
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.alert-close:hover {
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--muted));
+}
+
+.alert-close svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* ========================================
+   ALERT VARIANTS
+   ======================================== */
+
+/* Default/Info */
+.alert-default {
+  background-color: hsl(var(--background));
+  border-color: hsl(var(--border));
+}
+
+.alert-default .alert-icon {
+  color: hsl(var(--foreground));
+}
+
+/* Info */
+.alert-info {
+  background-color: hsl(var(--info-light));
+  border-color: hsl(var(--info) / 0.3);
+}
+
+.alert-info .alert-icon {
+  color: hsl(var(--info));
+}
+
+.alert-info .alert-title {
+  color: hsl(var(--info));
+}
+
+/* Success */
+.alert-success {
+  background-color: hsl(var(--success-light));
+  border-color: hsl(var(--success) / 0.3);
+}
+
+.alert-success .alert-icon {
+  color: hsl(var(--success));
+}
+
+.alert-success .alert-title {
+  color: hsl(var(--success));
+}
+
+/* Warning */
+.alert-warning {
+  background-color: hsl(var(--warning-light));
+  border-color: hsl(var(--warning) / 0.3);
+}
+
+.alert-warning .alert-icon {
+  color: hsl(var(--warning));
+}
+
+.alert-warning .alert-title {
+  color: hsl(var(--warning));
+}
+
+/* Destructive / Error */
+.alert-destructive {
+  background-color: hsl(var(--destructive-light));
+  border-color: hsl(var(--destructive) / 0.3);
+}
+
+.alert-destructive .alert-icon {
+  color: hsl(var(--destructive));
+}
+
+.alert-destructive .alert-title {
+  color: hsl(var(--destructive));
+}
+
+/* ========================================
+   ALERT SOLID VARIANTS
+   ======================================== */
+
+.alert-solid-info {
+  background-color: hsl(var(--info));
+  border-color: hsl(var(--info));
+  color: hsl(var(--info-foreground));
+}
+
+.alert-solid-info .alert-icon,
+.alert-solid-info .alert-title,
+.alert-solid-info .alert-description {
+  color: hsl(var(--info-foreground));
+}
+
+.alert-solid-success {
+  background-color: hsl(var(--success));
+  border-color: hsl(var(--success));
+  color: hsl(var(--success-foreground));
+}
+
+.alert-solid-success .alert-icon,
+.alert-solid-success .alert-title,
+.alert-solid-success .alert-description {
+  color: hsl(var(--success-foreground));
+}
+
+.alert-solid-warning {
+  background-color: hsl(var(--warning));
+  border-color: hsl(var(--warning));
+  color: hsl(var(--warning-foreground));
+}
+
+.alert-solid-warning .alert-icon,
+.alert-solid-warning .alert-title,
+.alert-solid-warning .alert-description {
+  color: hsl(var(--warning-foreground));
+}
+
+.alert-solid-destructive {
+  background-color: hsl(var(--destructive));
+  border-color: hsl(var(--destructive));
+  color: hsl(var(--destructive-foreground));
+}
+
+.alert-solid-destructive .alert-icon,
+.alert-solid-destructive .alert-title,
+.alert-solid-destructive .alert-description {
+  color: hsl(var(--destructive-foreground));
+}
+
+/* ========================================
+   ALERT WITH LEFT BORDER
+   ======================================== */
+
+.alert-bordered {
+  border-left-width: 4px;
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+}
+
+.alert-bordered.alert-info {
+  border-left-color: hsl(var(--info));
+}
+
+.alert-bordered.alert-success {
+  border-left-color: hsl(var(--success));
+}
+
+.alert-bordered.alert-warning {
+  border-left-color: hsl(var(--warning));
+}
+
+.alert-bordered.alert-destructive {
+  border-left-color: hsl(var(--destructive));
+}
+
+/* ========================================
+   TOAST NOTIFICATIONS
+   ======================================== */
+
+.toast-container {
+  position: fixed;
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  pointer-events: none;
+}
+
+.toast-container > * {
+  pointer-events: auto;
+}
+
+/* Positions */
+.toast-top-right {
+  top: 0;
+  right: 0;
+}
+
+.toast-top-left {
+  top: 0;
+  left: 0;
+}
+
+.toast-top-center {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.toast-bottom-right {
+  bottom: 0;
+  right: 0;
+}
+
+.toast-bottom-left {
+  bottom: 0;
+  left: 0;
+}
+
+.toast-bottom-center {
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Toast item */
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  min-width: 320px;
+  max-width: 420px;
+  background-color: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  animation: toast-slide-in var(--duration-300) var(--ease-out);
+}
+
+.toast.is-leaving {
+  animation: toast-slide-out var(--duration-200) var(--ease-in) forwards;
+}
+
+@keyframes toast-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes toast-slide-out {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+/* Toast variants inherit from alert */
+.toast-success {
+  border-color: hsl(var(--success) / 0.3);
+}
+
+.toast-success .alert-icon {
+  color: hsl(var(--success));
+}
+
+.toast-warning {
+  border-color: hsl(var(--warning) / 0.3);
+}
+
+.toast-warning .alert-icon {
+  color: hsl(var(--warning));
+}
+
+.toast-destructive {
+  border-color: hsl(var(--destructive) / 0.3);
+}
+
+.toast-destructive .alert-icon {
+  color: hsl(var(--destructive));
+}
+
+/* Toast progress bar */
+.toast-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background-color: hsl(var(--primary));
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  animation: toast-progress-shrink 5s linear forwards;
+}
+
+@keyframes toast-progress-shrink {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0;
+  }
+}
+
+/* ========================================
+   INLINE ALERT (Smaller, for forms)
+   ======================================== */
+
+.alert-inline {
+  padding: var(--space-2) var(--space-3);
+  gap: var(--space-2);
+}
+
+.alert-inline .alert-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.alert-inline .alert-icon svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.alert-inline .alert-title {
+  font-size: var(--text-xs);
+}
+
+.alert-inline .alert-description {
+  font-size: var(--text-xs);
+}
+
+/* ========================================
+   BANNER ALERT (Full width)
+   ======================================== */
+
+.alert-banner {
+  border-radius: 0;
+  border-left: none;
+  border-right: none;
+  justify-content: center;
+  text-align: center;
+}
+
+.alert-banner .alert-content {
+  flex: none;
+}
+
+/* ========================================
+   CALLOUT (Highlighted info box)
+   ======================================== */
+
+.callout {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background-color: hsl(var(--muted) / 0.5);
+  border-radius: var(--radius-lg);
+  border-left: 4px solid hsl(var(--primary));
+}
+
+.callout-icon {
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: hsl(var(--primary));
+}
+
+.callout-icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.callout-content {
+  flex: 1;
+}
+
+.callout-title {
+  font-size: var(--text-base);
+  font-weight: var(--font-semibold);
+  color: hsl(var(--foreground));
+  margin-bottom: var(--space-2);
+}
+
+.callout-description {
+  font-size: var(--text-sm);
+  color: hsl(var(--muted-foreground));
+  line-height: var(--leading-relaxed);
+}
+
+/* Callout variants */
+.callout-info {
+  border-left-color: hsl(var(--info));
+}
+
+.callout-info .callout-icon {
+  color: hsl(var(--info));
+}
+
+.callout-success {
+  border-left-color: hsl(var(--success));
+}
+
+.callout-success .callout-icon {
+  color: hsl(var(--success));
+}
+
+.callout-warning {
+  border-left-color: hsl(var(--warning));
+  background-color: hsl(var(--warning-light));
+}
+
+.callout-warning .callout-icon {
+  color: hsl(var(--warning));
+}
+
+.callout-destructive {
+  border-left-color: hsl(var(--destructive));
+  background-color: hsl(var(--destructive-light));
+}
+
+.callout-destructive .callout-icon {
+  color: hsl(var(--destructive));
+}

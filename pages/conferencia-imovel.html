@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conferencia Imovel | Sistema de Minutas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/components/dynamic-fields.css">
+  <link rel="stylesheet" href="../assets/css/components/toggle.css">
+</head>
+<body>
+  <div class="app-with-sidebar">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="../index.html" class="sidebar-logo">
+          <svg class="sidebar-logo-image" width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="8" fill="hsl(221, 83%, 53%)"/>
+            <path d="M8 10h16M8 16h16M8 22h10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="sidebar-logo-text">Minutas<span>Pro</span></span>
+        </a>
+        <button class="sidebar-close" id="sidebarClose">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sidebar-protocol">
+        <span class="sidebar-protocol-label">Protocolo</span>
+        <span class="sidebar-protocol-number">2024.001234</span>
+        <span class="badge badge-success-soft sidebar-protocol-status">Quase pronto!</span>
+      </div>
+
+      <div class="sidebar-progress">
+        <div class="sidebar-progress-label">
+          <span>Progresso</span>
+          <span>7 de 7</span>
+        </div>
+        <div class="sidebar-progress-bar">
+          <div class="sidebar-progress-fill" style="width: 100%;"></div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="sidebar-nav-title">Etapas</span>
+        <ul class="sidebar-nav-list">
+          <li>
+            <a href="../index.html" class="sidebar-nav-item is-complete">
+              <span class="sidebar-nav-step">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5"/>
+                </svg>
+              </span>
+              <span class="sidebar-nav-content">
+                <span class="sidebar-nav-label">Ordem de Serviço</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="upload-outorgantes.html" class="sidebar-nav-item is-complete">
+              <span class="sidebar-nav-step">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5"/>
+                </svg>
+              </span>
+              <span class="sidebar-nav-content">
+                <span class="sidebar-nav-label">Upload Outorgantes</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="conferencia-outorgantes.html" class="sidebar-nav-item is-complete">
+              <span class="sidebar-nav-step">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5"/>
+                </svg>
+              </span>
+              <span class="sidebar-nav-content">
+                <span class="sidebar-nav-label">Conferencia Outorgantes</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="upload-outorgados.html" class="sidebar-nav-item is-complete">
+              <span class="sidebar-nav-step">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5"/>
+                </svg>
+              </span>
+              <span class="sidebar-nav-content">
+                <span class="sidebar-nav-label">Upload Outorgados</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="conferencia-outorgados.html" class="sidebar-nav-item is-complete">
+              <span class="sidebar-nav-step">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5"/>
+                </svg>
+              </span>
+              <span class="sidebar-nav-content">
+                <span class="sidebar-nav-label">Conferencia Outorgados</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="upload-imovel.html" class="sidebar-nav-item is-complete">
+              <span class="sidebar-nav-step">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5"/>
+                </svg>
+              </span>
+              <span class="sidebar-nav-content">
+                <span class="sidebar-nav-label">Upload Imovel</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="conferencia-imovel.html" class="sidebar-nav-item is-active">
+              <span class="sidebar-nav-step">7</span>
+              <span class="sidebar-nav-content">
+                <span class="sidebar-nav-label">Conferencia Imovel</span>
+                <span class="sidebar-nav-description">Dados do imovel e negocio</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-user-avatar">UA</div>
+          <div class="sidebar-user-info">
+            <span class="sidebar-user-name">Usuario Admin</span>
+            <span class="sidebar-user-email">usuario@cartorio.com</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="app-main">
+      <header class="header">
+        <div class="header-left">
+          <button class="header-menu-toggle" id="menuToggle">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>
+            </svg>
+          </button>
+          <nav class="header-breadcrumb">
+            <a href="../index.html" class="header-breadcrumb-item">Inicio</a>
+            <span class="header-breadcrumb-separator">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m9 18 6-6-6-6"/>
+              </svg>
+            </span>
+            <span class="header-breadcrumb-item is-active">Conferencia Imovel</span>
+          </nav>
+        </div>
+        <div class="header-right">
+          <div class="header-protocol">
+            <span class="header-protocol-label">Protocolo:</span>
+            <span class="header-protocol-number">2024.001234</span>
+          </div>
+          <button class="theme-toggle" id="themeToggle" data-theme-toggle>
+            <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="main">
+        <div class="main-content">
+          <div class="conferencia-page">
+            <div class="conferencia-header">
+              <h1 class="conferencia-title">Conferencia do Imovel e Negocio Juridico</h1>
+              <p class="conferencia-subtitle">
+                Confira e complete as informacoes do imovel, do negocio e das partes envolvidas na transacao.
+              </p>
+            </div>
+
+            <!-- Dados do Negocio -->
+            <div class="content-card mb-6">
+              <div class="content-card-header">
+                <h2 class="content-card-title">Dados do Negocio Juridico</h2>
+                <p class="content-card-description">Informacoes sobre valor, forma de pagamento e contas bancarias.</p>
+              </div>
+              <div class="content-card-body">
+                <div class="form-section">
+                  <div class="form-section-header">
+                    <h4 class="form-section-title">Valor e Pagamento</h4>
+                  </div>
+                  <div class="field-grid field-grid-3">
+                    <div class="form-group">
+                      <label class="form-label form-label-required">Valor total do negocio</label>
+                      <div class="form-input-addon">
+                        <span class="form-addon">R$</span>
+                        <input type="text" class="form-input" value="850.000,00" placeholder="0,00">
+                      </div>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label form-label-required">Forma de pagamento</label>
+                      <select class="form-select">
+                        <option value="">Selecione...</option>
+                        <option value="avista" selected>A vista</option>
+                        <option value="financiamento">Financiamento</option>
+                        <option value="parcelado">Parcelado direto</option>
+                        <option value="permuta">Permuta</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Valor do sinal</label>
+                      <div class="form-input-addon">
+                        <span class="form-addon">R$</span>
+                        <input type="text" class="form-input" value="50.000,00" placeholder="0,00">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-section">
+                  <div class="form-section-header">
+                    <h4 class="form-section-title">Conta Bancaria do Vendedor</h4>
+                  </div>
+                  <div class="field-grid field-grid-4">
+                    <div class="form-group">
+                      <label class="form-label">Banco</label>
+                      <input type="text" class="form-input" value="Banco do Brasil" placeholder="Nome do banco">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Agencia</label>
+                      <input type="text" class="form-input" value="1234-5" placeholder="0000-0">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Conta</label>
+                      <input type="text" class="form-input" value="12345-6" placeholder="00000-0">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Tipo</label>
+                      <select class="form-select">
+                        <option value="corrente" selected>Corrente</option>
+                        <option value="poupanca">Poupanca</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CONFERENCIA E COMPLEMENTACAO DOS IMOVEIS -->
+            <div class="content-card mb-6 card-primary" style="border-left: 4px solid hsl(var(--primary));">
+              <div class="content-card-header" style="background-color: hsl(var(--primary)); color: hsl(var(--primary-foreground)); padding: var(--space-4) var(--space-6);">
+                <h2 class="content-card-title" style="color: hsl(var(--primary-foreground)); font-size: var(--text-base); font-weight: var(--font-semibold); text-transform: uppercase; letter-spacing: var(--tracking-wide);">Conferência e Complementação dos Imóveis</h2>
+                <p class="content-card-description" style="color: hsl(var(--primary-foreground) / 0.9); font-size: var(--text-sm); margin-top: var(--space-1);">Confira todos os dados e preencha os campos faltantes.</p>
+              </div>
+              <div class="content-card-body">
+                <!-- Dados do Registro -->
+                <div class="field-grid field-grid-3 mb-4">
+                  <div class="form-group">
+                    <label class="form-label" style="color: hsl(var(--primary)); font-weight: var(--font-semibold);">Número da Matrícula</label>
+                    <input type="text" class="form-input" value="0000-000" style="background-color: hsl(var(--primary) / 0.08); border-color: hsl(var(--primary) / 0.3);">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" style="color: hsl(var(--primary)); font-weight: var(--font-semibold);">Número do Registro de Imóveis</label>
+                    <input type="text" class="form-input" value="0000-000" style="background-color: hsl(var(--primary) / 0.08); border-color: hsl(var(--primary) / 0.3);">
+                  </div>
+                </div>
+
+                <div class="field-grid field-grid-2 mb-4">
+                  <div class="form-group">
+                    <label class="form-label" style="color: hsl(var(--primary)); font-weight: var(--font-semibold);">Cidade do Registro de Imóveis</label>
+                    <input type="text" class="form-input" value="0000-000" style="background-color: hsl(var(--primary) / 0.08); border-color: hsl(var(--primary) / 0.3);">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" style="color: hsl(var(--primary)); font-weight: var(--font-semibold);">Estado do Registro de Imóveis</label>
+                    <input type="text" class="form-input" value="0000-000" style="background-color: hsl(var(--primary) / 0.08); border-color: hsl(var(--primary) / 0.3);">
+                  </div>
+                </div>
+
+                <!-- Cadastro Municipal -->
+                <div class="field-grid field-grid-3 mb-4">
+                  <div class="form-group">
+                    <label class="form-label" style="color: hsl(var(--primary)); font-weight: var(--font-semibold);">Cadastro Municipal (SQL)</label>
+                    <input type="text" class="form-input" value="0000-000" style="background-color: hsl(var(--primary) / 0.08); border-color: hsl(var(--primary) / 0.3);">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" style="color: hsl(var(--primary)); font-weight: var(--font-semibold);">Valor Venal (IPTU)</label>
+                    <input type="text" class="form-input" value="0000-000" style="background-color: hsl(var(--primary) / 0.08); border-color: hsl(var(--primary) / 0.3);">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" style="color: hsl(var(--primary)); font-weight: var(--font-semibold);">Valor Venal de Referência (ITBI)</label>
+                    <input type="text" class="form-input" value="0000-000" style="background-color: hsl(var(--primary) / 0.08); border-color: hsl(var(--primary) / 0.3);">
+                  </div>
+                </div>
+
+                <!-- Denominacao -->
+                <div class="form-group mb-4">
+                  <label class="form-label" style="color: hsl(221, 83%, 53%); font-weight: 600;">Denominação</label>
+                  <input type="text" class="form-input" value="APARTAMENTO" style="background-color: hsl(var(--primary) / 0.08); border-color: hsl(var(--primary) / 0.3);">
+                </div>
+
+                <!-- Areas -->
+                <div class="field-grid field-grid-3 mb-4">
+                  <div class="form-group">
+                    <label class="form-label" style="color: hsl(var(--primary)); font-weight: var(--font-semibold);">Área Total em M2</label>
+                    <input type="text" class="form-input" value="100M²" style="background-color: hsl(var(--primary) / 0.08); border-color: hsl(var(--primary) / 0.3);">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" style="color: hsl(var(--primary)); font-weight: var(--font-semibold);">Área Privativa em M2</label>
+                    <input type="text" class="form-input" value="100M²" style="background-color: hsl(var(--primary) / 0.08); border-color: hsl(var(--primary) / 0.3);">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" style="color: hsl(var(--primary)); font-weight: var(--font-semibold);">Área Comum em M2</label>
+                    <input type="text" class="form-input" value="100M²" style="background-color: hsl(var(--primary) / 0.08); border-color: hsl(var(--primary) / 0.3);">
+                  </div>
+                </div>
+
+                <div class="form-group mb-4">
+                  <label class="form-label" style="color: hsl(221, 83%, 53%); font-weight: 600;">Área Construída</label>
+                  <input type="text" class="form-input" value="100M²" style="background-color: hsl(var(--primary) / 0.08); border-color: hsl(var(--primary) / 0.3);">
+                </div>
+
+                <!-- Endereco -->
+                <div class="field-grid field-grid-4 mb-4">
+                  <div class="form-group">
+                    <label class="form-label" style="color: hsl(var(--primary)); font-weight: var(--font-semibold);">Logradouro</label>
+                    <input type="text" class="form-input" value="RUA TAL" style="background-color: hsl(var(--primary) / 0.08); border-color: hsl(var(--primary) / 0.3);">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" style="color: hsl(var(--primary)); font-weight: var(--font-semibold);">Número</label>
+                    <input type="text" class="form-input" value="000" style="background-color: hsl(var(--primary) / 0.08); border-color: hsl(var(--primary) / 0.3);">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" style="color: hsl(var(--primary)); font-weight: var(--font-semibold);">Complemento</label>
+                    <input type="text" class="form-input" value="000" style="background-color: hsl(var(--primary) / 0.08); border-color: hsl(var(--primary) / 0.3);">
+                  </div>
+                </div>
+
+                <div class="field-grid field-grid-3 mb-4">
+                  <div class="form-group">
+                    <label class="form-label" style="color: hsl(var(--primary)); font-weight: var(--font-semibold);">Bairro</label>
+                    <input type="text" class="form-input" value="000" style="background-color: hsl(var(--primary) / 0.08); border-color: hsl(var(--primary) / 0.3);">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" style="color: hsl(var(--primary)); font-weight: var(--font-semibold);">Cidade</label>
+                    <input type="text" class="form-input" value="000" style="background-color: hsl(var(--primary) / 0.08); border-color: hsl(var(--primary) / 0.3);">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" style="color: hsl(var(--primary)); font-weight: var(--font-semibold);">Estado</label>
+                    <input type="text" class="form-input" value="000" style="background-color: hsl(var(--primary) / 0.08); border-color: hsl(var(--primary) / 0.3);">
+                  </div>
+                </div>
+
+                <div class="form-group mb-4">
+                  <label class="form-label" style="color: hsl(221, 83%, 53%); font-weight: 600;">CEP</label>
+                  <input type="text" class="form-input" value="00000000" style="background-color: hsl(var(--primary) / 0.08); border-color: hsl(var(--primary) / 0.3);">
+                </div>
+
+                <!-- Descricao -->
+                <div class="form-group">
+                  <label class="form-label" style="color: hsl(221, 83%, 53%); font-weight: 600;">Descrição Conforme Matrícula</label>
+                  <textarea class="form-textarea" rows="4" style="background-color: hsl(var(--primary) / 0.08); border-color: hsl(var(--primary) / 0.3);">APARTAMENTO RESIDENCIAL Nº 101, LOCALIZADO NO 10º ANDAR DO EDIFÍCIO PAULISTA TOWER, CONTENDO SALA, 3 DORMITÓRIOS (SENDO 1 SUÍTE), COZINHA, ÁREA DE SERVIÇO, BANHEIRO SOCIAL E 2 VAGAS DE GARAGEM COBERTAS.</textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- PROPRIETARIOS -->
+            <div class="content-card mb-6">
+              <div class="content-card-header" style="background-color: hsl(var(--primary)); color: hsl(var(--primary-foreground)); padding: var(--space-3) var(--space-6);">
+                <h3 class="content-card-title" style="color: hsl(var(--primary-foreground)); font-size: var(--text-sm); font-weight: var(--font-semibold); text-transform: uppercase; letter-spacing: var(--tracking-wide);">Proprietários</h3>
+              </div>
+              <div class="content-card-body">
+                <!-- Proprietario 1 -->
+                <div class="nested-accordion is-open mb-3">
+                  <button class="nested-accordion-trigger">
+                    <span class="nested-accordion-trigger-content" style="font-weight: var(--font-semibold); color: hsl(var(--foreground));">
+                      PROPRIETÁRIO 1.
+                    </span>
+                    <svg class="nested-accordion-chevron" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m6 9 6 6 6-6"/>
+                    </svg>
+                  </button>
+                  <div class="nested-accordion-content" style="padding: var(--space-4); background-color: hsl(var(--muted) / 0.3); border: 1px solid hsl(var(--border)); border-top: none; border-radius: 0 0 var(--radius-lg) var(--radius-lg);">
+                    <div class="field-grid field-grid-2 mb-3">
+                      <div class="form-group">
+                        <label class="form-label" style="font-weight: var(--font-semibold); font-size: var(--text-xs);">Nome</label>
+                        <input type="text" class="form-input" value="FULANO DE TAL" style="background-color: hsl(var(--background)); border-color: hsl(var(--border));">
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label" style="font-weight: var(--font-semibold); font-size: var(--text-xs); color: hsl(var(--warning));">Fração Ideal</label>
+                        <input type="text" class="form-input" value="50%" style="background-color: hsl(var(--warning-light)); border-color: hsl(var(--warning) / 0.5);">
+                      </div>
+                    </div>
+                    <div class="field-grid field-grid-3">
+                      <div class="form-group">
+                        <label class="form-label" style="font-weight: var(--font-semibold); font-size: var(--text-xs);">Registro de Aquisição</label>
+                        <input type="text" class="form-input" value="000" style="background-color: hsl(var(--background)); border-color: hsl(var(--border));">
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label" style="font-weight: var(--font-semibold); font-size: var(--text-xs);">Data do Registro de Aquisição</label>
+                        <input type="text" class="form-input" value="00/00/0000" style="background-color: hsl(var(--background)); border-color: hsl(var(--border));">
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label" style="font-weight: var(--font-semibold); font-size: var(--text-xs);">Título de Aquisição</label>
+                        <input type="text" class="form-input" value="COMPRA E VENDA" style="background-color: hsl(var(--background)); border-color: hsl(var(--border));">
+                      </div>
+                    </div>
+                    <button class="btn btn-link mt-3" style="color: hsl(var(--primary)); text-decoration: underline; font-size: var(--text-sm); padding: 0;">
+                      Ver dados completos<br>(Abre um modal com os dados completos)
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Proprietario 2 -->
+                <div class="nested-accordion mb-3">
+                  <button class="nested-accordion-trigger">
+                    <span class="nested-accordion-trigger-content" style="font-weight: var(--font-semibold); color: hsl(var(--foreground));">
+                      PROPRIETÁRIO 2.
+                    </span>
+                    <svg class="nested-accordion-chevron" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m6 9 6 6 6-6"/>
+                    </svg>
+                  </button>
+                  <div class="nested-accordion-content" style="padding: var(--space-4); background-color: hsl(var(--muted) / 0.3); border: 1px solid hsl(var(--border)); border-top: none; border-radius: 0 0 var(--radius-lg) var(--radius-lg); display: none;">
+                    <div class="field-grid field-grid-2 mb-3">
+                      <div class="form-group">
+                        <label class="form-label" style="font-weight: var(--font-semibold); font-size: var(--text-xs);">Nome</label>
+                        <input type="text" class="form-input" value="FULANO DE TAL" style="background-color: hsl(var(--background)); border-color: hsl(var(--border));">
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label" style="font-weight: var(--font-semibold); font-size: var(--text-xs); color: hsl(var(--warning));">Fração Ideal</label>
+                        <input type="text" class="form-input" value="50%" style="background-color: hsl(var(--warning-light)); border-color: hsl(var(--warning) / 0.5);">
+                      </div>
+                    </div>
+                    <div class="field-grid field-grid-3">
+                      <div class="form-group">
+                        <label class="form-label" style="font-weight: var(--font-semibold); font-size: var(--text-xs);">Registro de Aquisição</label>
+                        <input type="text" class="form-input" value="000" style="background-color: hsl(var(--background)); border-color: hsl(var(--border));">
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label" style="font-weight: var(--font-semibold); font-size: var(--text-xs);">Data do Registro de Aquisição</label>
+                        <input type="text" class="form-input" value="00/00/0000" style="background-color: hsl(var(--background)); border-color: hsl(var(--border));">
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label" style="font-weight: var(--font-semibold); font-size: var(--text-xs);">Título de Aquisição</label>
+                        <input type="text" class="form-input" value="COMPRA E VENDA" style="background-color: hsl(var(--background)); border-color: hsl(var(--border));">
+                      </div>
+                    </div>
+                    <button class="btn btn-link mt-3" style="color: hsl(var(--primary)); text-decoration: underline; font-size: var(--text-sm); padding: 0;">
+                      Ver dados completos<br>(Abre um modal com os dados completos)
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ONUS REGISTRADO -->
+            <div class="content-card mb-6">
+              <div class="content-card-header" style="background-color: hsl(var(--primary)); color: hsl(var(--primary-foreground)); padding: var(--space-3) var(--space-6);">
+                <h3 class="content-card-title" style="color: hsl(var(--primary-foreground)); font-size: var(--text-sm); font-weight: var(--font-semibold); text-transform: uppercase; letter-spacing: var(--tracking-wide);">Ônus Registrado</h3>
+              </div>
+              <div class="content-card-body">
+                <div class="nested-accordion is-open">
+                  <button class="nested-accordion-trigger">
+                    <span class="nested-accordion-trigger-content" style="font-weight: var(--font-semibold); color: hsl(var(--foreground));">
+                      Título do Ônus
+                    </span>
+                    <svg class="nested-accordion-chevron" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m6 9 6 6 6-6"/>
+                    </svg>
+                  </button>
+                  <div class="nested-accordion-content" style="padding: var(--space-4); background-color: hsl(var(--muted) / 0.3); border: 1px solid hsl(var(--border)); border-top: none; border-radius: 0 0 var(--radius-lg) var(--radius-lg);">
+                    <div class="field-grid field-grid-2 mb-3">
+                      <div class="form-group">
+                        <label class="form-label" style="font-weight: var(--font-semibold); font-size: var(--text-xs); color: hsl(var(--warning));">Registro do Ônus</label>
+                        <input type="text" class="form-input" value="PENHORA, HIPOTECA..." style="background-color: hsl(var(--warning-light)); border-color: hsl(var(--warning) / 0.5);">
+                      </div>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" style="font-weight: var(--font-semibold); font-size: var(--text-xs); color: hsl(var(--warning));">Descrição do Ônus</label>
+                      <textarea class="form-textarea" rows="3" style="background-color: hsl(var(--warning-light)); border-color: hsl(var(--warning) / 0.5);">PENHORA, HIPOTECA...</textarea>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Resumo Final -->
+            <div class="content-card mt-6 card-success">
+              <div class="content-card-header">
+                <h2 class="content-card-title">Resumo da Transacao</h2>
+              </div>
+              <div class="content-card-body">
+                <div class="field-grid field-grid-2">
+                  <div>
+                    <h4 class="form-section-title mb-3">Alienantes (Vendedores)</h4>
+                    <div class="card card-ghost p-4">
+                      <div class="flex items-center gap-3 mb-2">
+                        <span class="person-avatar" style="width: 2rem; height: 2rem; font-size: 0.75rem;">JS</span>
+                        <div>
+                          <p class="font-medium text-sm">Joao da Silva Santos</p>
+                          <p class="text-xs text-muted">CPF: 123.456.789-00</p>
+                        </div>
+                      </div>
+                      <div class="flex justify-between mt-3 pt-3 border-t">
+                        <span class="text-sm text-muted">Fracao vendida:</span>
+                        <span class="font-semibold">100%</span>
+                      </div>
+                      <div class="flex justify-between mt-1">
+                        <span class="text-sm text-muted">Valor a receber:</span>
+                        <span class="currency-display">R$ 850.000,00</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h4 class="form-section-title mb-3">Adquirentes (Compradores)</h4>
+                    <div class="card card-ghost p-4">
+                      <div class="flex items-center gap-3 mb-2">
+                        <span class="person-avatar" style="width: 2rem; height: 2rem; font-size: 0.75rem;">PO</span>
+                        <div>
+                          <p class="font-medium text-sm">Pedro Oliveira Costa</p>
+                          <p class="text-xs text-muted">CPF: 456.789.123-00</p>
+                        </div>
+                      </div>
+                      <div class="flex justify-between mt-3 pt-3 border-t">
+                        <span class="text-sm text-muted">Fracao adquirida:</span>
+                        <span class="font-semibold">100%</span>
+                      </div>
+                      <div class="flex justify-between mt-1">
+                        <span class="text-sm text-muted">Valor a pagar:</span>
+                        <span class="font-semibold" style="color: hsl(var(--primary));">R$ 850.000,00</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-footer">
+          <div class="page-footer-left">
+            <a href="upload-imovel.html" class="btn btn-outline">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15 18-6-6 6-6"/>
+              </svg>
+              Voltar
+            </a>
+          </div>
+          <div class="page-footer-right">
+            <button class="btn btn-secondary">Salvar rascunho</button>
+            <button id="gerarMinutaBtn" class="btn btn-success">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 6 9 17l-5-5"/>
+              </svg>
+              Gerar Minuta
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/interactions.js"></script>
+  <script src="../js/form-validation.js"></script>
+
+  <!-- Modulos do MinutasPro -->
+  <script type="module">
+    import { initDatabase } from '../js/database/db-config.js';
+    import { ImoveisRepository } from '../js/database/imoveis-repository.js';
+    import { NegociosRepository } from '../js/database/negocios-repository.js';
+    import { OrdensRepository } from '../js/database/ordens-repository.js';
+    import { FieldController } from '../js/dynamic-fields/field-controller.js';
+    import { FieldCalculator } from '../js/dynamic-fields/field-calculator.js';
+    import { DataSync, SessionManager } from '../js/data-sync.js';
+
+    // Aguarda DOM estar pronto
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        // Inicializa banco de dados
+        await initDatabase();
+
+        // Obtem ordem atual
+        const ordemId = SessionManager.getCurrentOrdemId();
+
+        // Inicializa FieldController para imovel
+        const conferenciaPage = document.querySelector('.conferencia-page');
+        if (conferenciaPage) {
+          const controllerImovel = new FieldController(conferenciaPage, 'imovel');
+          controllerImovel.init();
+        }
+
+        // Carrega imoveis e negocio existentes
+        if (ordemId) {
+          const imoveis = await ImoveisRepository.listarImoveis(ordemId);
+          const negocio = await NegociosRepository.obterNegocio(ordemId);
+
+          if (imoveis.length > 0) {
+            console.log('Imoveis encontrados:', imoveis.length);
+          }
+
+          if (negocio) {
+            console.log('Negocio juridico encontrado:', negocio.tipo_negociacao);
+          }
+        }
+
+        // Configura botao de salvar rascunho
+        const btnSalvar = document.querySelector('.btn-secondary');
+        if (btnSalvar) {
+          btnSalvar.addEventListener('click', async () => {
+            const form = conferenciaPage;
+            const dataSync = new DataSync(ordemId, form);
+            await dataSync.saveToDatabase('imovel');
+            await dataSync.saveToDatabase('negocio');
+            alert('Rascunho salvo com sucesso!');
+          });
+        }
+
+        // Configura botao de gerar minuta
+        const btnGerarMinuta = document.getElementById('gerarMinutaBtn');
+        if (btnGerarMinuta && ordemId) {
+          btnGerarMinuta.addEventListener('click', async (e) => {
+            e.preventDefault();
+
+            // Atualiza status da ordem para concluida
+            await OrdensRepository.atualizar(ordemId, {
+              status: 'concluida',
+              etapa_atual: 7
+            });
+
+            // Calcula qualificacoes
+            const calculator = new FieldCalculator(ordemId);
+            const qualificacaoAlienante = await calculator.calcularQualificacaoAlienante();
+            const qualificacaoAdquirente = await calculator.calcularQualificacaoAdquirente();
+
+            console.log('Qualificacao Alienante:', qualificacaoAlienante);
+            console.log('Qualificacao Adquirente:', qualificacaoAdquirente);
+
+            alert('Minuta gerada com sucesso! A ordem foi marcada como concluida.');
+
+            // Redireciona para pagina inicial
+            window.location.href = '../index.html';
+          });
+        }
+
+        console.log('Pagina de conferencia de imovel inicializada');
+
+      } catch (error) {
+        console.error('Erro ao inicializar pagina:', error);
+      }
+    });
+
+    // Adicionar funcionalidade aos accordions
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('.nested-accordion-trigger');
+      if (!trigger) return;
+
+      const accordion = trigger.closest('.nested-accordion');
+      const content = accordion.querySelector('.nested-accordion-content');
+      const chevron = accordion.querySelector('.nested-accordion-chevron');
+
+      if (accordion.classList.contains('is-open')) {
+        // Fechar
+        accordion.classList.remove('is-open');
+        content.style.display = 'none';
+        if (chevron) chevron.style.transform = 'rotate(0deg)';
+      } else {
+        // Abrir
+        accordion.classList.add('is-open');
+        content.style.display = 'block';
+        if (chevron) chevron.style.transform = 'rotate(180deg)';
+      }
+    });
+  </script>
+</body>
+</html>

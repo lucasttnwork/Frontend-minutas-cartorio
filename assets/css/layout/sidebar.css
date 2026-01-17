@@ -1,0 +1,511 @@
+/**
+ * Sidebar Component
+ * Sistema de Minutas para Cartório
+ *
+ * Navigation sidebar with steps and protocol info
+ */
+
+/* ========================================
+   SIDEBAR
+   ======================================== */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  width: var(--sidebar-width);
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  background-color: hsl(var(--card));
+  border-right: 1px solid hsl(var(--border));
+  overflow-y: auto;
+  transition: width var(--duration-300) var(--ease-in-out),
+              transform var(--duration-300) var(--ease-in-out);
+}
+
+/* ========================================
+   SIDEBAR HEADER
+   ======================================== */
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-5);
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-decoration: none;
+}
+
+.sidebar-logo-image {
+  height: 2rem;
+  width: auto;
+}
+
+.sidebar-logo-text {
+  font-size: var(--text-lg);
+  font-weight: var(--font-bold);
+  color: hsl(var(--foreground));
+}
+
+.sidebar-logo-text span {
+  color: hsl(var(--primary));
+}
+
+.sidebar-close {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-md);
+  color: hsl(var(--muted-foreground));
+  cursor: pointer;
+  transition: var(--transition-colors);
+}
+
+.sidebar-close:hover {
+  background-color: hsl(var(--muted));
+  color: hsl(var(--foreground));
+}
+
+.sidebar-close svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+@media (max-width: 1024px) {
+  .sidebar-close {
+    display: flex;
+  }
+}
+
+/* ========================================
+   PROTOCOL INFO
+   ======================================== */
+
+.sidebar-protocol {
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.sidebar-protocol-label {
+  font-size: var(--text-xs);
+  font-weight: var(--font-medium);
+  color: hsl(var(--muted-foreground));
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+  margin-bottom: var(--space-1);
+}
+
+.sidebar-protocol-number {
+  font-size: var(--text-lg);
+  font-weight: var(--font-bold);
+  color: hsl(var(--foreground));
+  font-family: var(--font-mono);
+}
+
+.sidebar-protocol-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  margin-top: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: var(--font-medium);
+  border-radius: var(--radius-full);
+}
+
+/* ========================================
+   SIDEBAR NAVIGATION
+   ======================================== */
+
+.sidebar-nav {
+  flex: 1;
+  padding: var(--space-4) 0;
+  overflow-y: auto;
+}
+
+.sidebar-nav-title {
+  padding: var(--space-2) var(--space-5);
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  color: hsl(var(--muted-foreground));
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+}
+
+.sidebar-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: 0 var(--space-3);
+}
+
+/* ========================================
+   SIDEBAR NAV ITEM
+   ======================================== */
+
+.sidebar-nav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-3);
+  font-size: var(--text-sm);
+  color: hsl(var(--muted-foreground));
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  transition: var(--transition-colors);
+  position: relative;
+}
+
+.sidebar-nav-item:hover {
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--muted) / 0.5);
+}
+
+/* Active state */
+.sidebar-nav-item.is-active {
+  color: hsl(var(--primary));
+  background-color: hsl(var(--primary) / 0.1);
+  font-weight: var(--font-medium);
+}
+
+/* Complete state */
+.sidebar-nav-item.is-complete {
+  color: hsl(var(--success));
+}
+
+/* Disabled state */
+.sidebar-nav-item.is-disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Step number indicator */
+.sidebar-nav-step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  background-color: hsl(var(--muted));
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.sidebar-nav-item.is-active .sidebar-nav-step {
+  background-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+.sidebar-nav-item.is-complete .sidebar-nav-step {
+  background-color: hsl(var(--success));
+  color: hsl(var(--success-foreground));
+}
+
+/* Icon instead of number */
+.sidebar-nav-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+}
+
+.sidebar-nav-icon svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+/* Nav item content */
+.sidebar-nav-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.sidebar-nav-label {
+  display: block;
+  line-height: var(--leading-tight);
+}
+
+.sidebar-nav-description {
+  display: block;
+  font-size: var(--text-xs);
+  color: hsl(var(--muted-foreground));
+  margin-top: var(--space-0-5);
+  font-weight: var(--font-normal);
+}
+
+/* Badge on nav item */
+.sidebar-nav-badge {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* ========================================
+   SIDEBAR SECTION
+   ======================================== */
+
+.sidebar-section {
+  padding: var(--space-4) 0;
+}
+
+.sidebar-section:not(:last-child) {
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.sidebar-section-title {
+  padding: var(--space-2) var(--space-5);
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  color: hsl(var(--muted-foreground));
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+}
+
+/* ========================================
+   SIDEBAR FOOTER
+   ======================================== */
+
+.sidebar-footer {
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid hsl(var(--border));
+  margin-top: auto;
+}
+
+.sidebar-footer-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* User info in footer */
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  transition: var(--transition-colors);
+  cursor: pointer;
+}
+
+.sidebar-user:hover {
+  background-color: hsl(var(--muted) / 0.5);
+}
+
+.sidebar-user-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background-color: hsl(var(--primary) / 0.1);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: hsl(var(--primary));
+  flex-shrink: 0;
+}
+
+.sidebar-user-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.sidebar-user-name {
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: hsl(var(--foreground));
+  line-height: var(--leading-tight);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-user-email {
+  font-size: var(--text-xs);
+  color: hsl(var(--muted-foreground));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ========================================
+   COLLAPSED SIDEBAR
+   ======================================== */
+
+.sidebar.is-collapsed {
+  width: var(--sidebar-collapsed-width);
+}
+
+.sidebar.is-collapsed .sidebar-logo-text,
+.sidebar.is-collapsed .sidebar-protocol,
+.sidebar.is-collapsed .sidebar-nav-title,
+.sidebar.is-collapsed .sidebar-nav-content,
+.sidebar.is-collapsed .sidebar-nav-badge,
+.sidebar.is-collapsed .sidebar-nav-description,
+.sidebar.is-collapsed .sidebar-user-info,
+.sidebar.is-collapsed .sidebar-section-title {
+  display: none;
+}
+
+.sidebar.is-collapsed .sidebar-nav-item {
+  justify-content: center;
+  padding: var(--space-3);
+}
+
+.sidebar.is-collapsed .sidebar-nav-list {
+  padding: 0 var(--space-2);
+}
+
+.sidebar.is-collapsed .sidebar-user {
+  justify-content: center;
+  padding: var(--space-2);
+}
+
+/* ========================================
+   SIDEBAR TOGGLE (Collapse button)
+   ======================================== */
+
+.sidebar-toggle {
+  position: absolute;
+  right: -12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  background-color: hsl(var(--background));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius-full);
+  color: hsl(var(--muted-foreground));
+  cursor: pointer;
+  transition: var(--transition-colors);
+  z-index: 10;
+}
+
+.sidebar-toggle:hover {
+  background-color: hsl(var(--muted));
+  color: hsl(var(--foreground));
+}
+
+.sidebar-toggle svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  transition: transform var(--duration-200) var(--ease-in-out);
+}
+
+.sidebar.is-collapsed .sidebar-toggle svg {
+  transform: rotate(180deg);
+}
+
+/* ========================================
+   MOBILE SIDEBAR
+   ======================================== */
+
+@media (max-width: 1024px) {
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    z-index: var(--z-fixed);
+    transform: translateX(-100%);
+    box-shadow: var(--shadow-xl);
+  }
+
+  .sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .sidebar-toggle {
+    display: none;
+  }
+
+  /* Overlay */
+  .sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--z-fixed) - 1);
+    background-color: hsl(var(--foreground) / 0.5);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--duration-200) var(--ease-out),
+                visibility var(--duration-200) var(--ease-out);
+  }
+
+  .sidebar-overlay.is-visible {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* ========================================
+   SIDEBAR OVERLAY (Base - hidden on desktop)
+   ======================================== */
+
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-fixed) - 1);
+  background-color: hsl(var(--foreground) / 0.5);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--duration-200) var(--ease-out),
+              visibility var(--duration-200) var(--ease-out);
+}
+
+.sidebar-overlay.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* ========================================
+   PROGRESS INDICATOR
+   ======================================== */
+
+.sidebar-progress {
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.sidebar-progress-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+  font-size: var(--text-xs);
+  color: hsl(var(--muted-foreground));
+}
+
+.sidebar-progress-bar {
+  height: 4px;
+  background-color: hsl(var(--muted));
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.sidebar-progress-fill {
+  height: 100%;
+  background-color: hsl(var(--primary));
+  border-radius: var(--radius-full);
+  transition: width var(--duration-300) var(--ease-out);
+}
